@@ -1,9 +1,9 @@
 package io.github.smiley4.strategygame.engine.simulation.generation.passes.realms
 
-import io.github.smiley4.strategygame.engine.simulation.gamestate.Color
-import io.github.smiley4.strategygame.engine.simulation.gamestate.GameStateContext
-import io.github.smiley4.strategygame.engine.simulation.gamestate.HexPosition
-import io.github.smiley4.strategygame.engine.simulation.gamestate.Realm
+import io.github.smiley4.strategygame.engine.simulation.gamestate.domain.Color
+import io.github.smiley4.strategygame.engine.simulation.gamestate.runtime.GameStateContext
+import io.github.smiley4.strategygame.engine.simulation.gamestate.domain.HexPosition
+import io.github.smiley4.strategygame.engine.simulation.gamestate.runtime.Realm
 import io.github.smiley4.strategygame.engine.simulation.generation.GenerationContext
 import io.github.smiley4.strategygame.engine.simulation.generation.passes.GenerationPass
 

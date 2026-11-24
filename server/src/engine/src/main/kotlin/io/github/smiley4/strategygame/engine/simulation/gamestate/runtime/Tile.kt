@@ -1,4 +1,6 @@
-package io.github.smiley4.strategygame.engine.simulation.gamestate
+package io.github.smiley4.strategygame.engine.simulation.gamestate.runtime
+
+import io.github.smiley4.strategygame.engine.simulation.gamestate.domain.HexPosition
 
 data class Tile(
     /** The id of this tile */

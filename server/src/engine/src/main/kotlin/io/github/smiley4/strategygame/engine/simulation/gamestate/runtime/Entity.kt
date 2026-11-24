@@ -1,13 +1,15 @@
-package io.github.smiley4.strategygame.engine.simulation.gamestate
+package io.github.smiley4.strategygame.engine.simulation.gamestate.runtime
 
+import io.github.smiley4.strategygame.engine.simulation.gamestate.domain.HexPosition
 import kotlin.random.Random
 import kotlin.reflect.jvm.javaType
 import kotlin.reflect.typeOf
 
 data class Entity(
     val id: Id,
+    val owner: Realm.Id?,
+    val position: HexPosition,
     val components: List<EntityComponent>,
-    val owner: Realm.Id?
 ) {
 
     @JvmInline
@@ -55,15 +57,5 @@ data class Entity(
 
 
 sealed interface EntityComponent {
-
-    data class Position(val tile: Tile.Ref) : EntityComponent
-
     data class Control(val amount: Float) : EntityComponent
-
-    data class Settlement(val name: String, val isRealmCapital: Boolean) : EntityComponent
-
-    data class TileImprovement(
-        val key: TileImprovementKey,
-        val administeringSettlement: Entity.Id,
-    ) : EntityComponent
 }

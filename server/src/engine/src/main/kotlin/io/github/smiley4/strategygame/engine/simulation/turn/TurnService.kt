@@ -1,16 +1,13 @@
 package io.github.smiley4.strategygame.engine.simulation.turn
 
 import io.github.smiley4.strategygame.engine.simulation.GameSettings
-import io.github.smiley4.strategygame.engine.simulation.gamestate.GameStateContext
-import io.github.smiley4.strategygame.engine.simulation.gamestate.PlayerCommand
+import io.github.smiley4.strategygame.engine.simulation.gamestate.runtime.GameStateContext
+import io.github.smiley4.strategygame.engine.simulation.gamestate.runtime.PlayerCommand
 import io.github.smiley4.strategygame.engine.simulation.turn.commands.CommandHandler
-import io.github.smiley4.strategygame.engine.simulation.turn.commands.CreateSettlementCommandHandler
-import io.github.smiley4.strategygame.engine.simulation.turn.commands.CreateTileImprovementCommandHandler
+import io.github.smiley4.strategygame.engine.simulation.turn.commands.StartMapProjectCommandHandler
 import io.github.smiley4.strategygame.engine.simulation.turn.systems.GameSystem
 import io.github.smiley4.strategygame.engine.simulation.turn.systems.UpdateControlSystem
 import io.github.smiley4.strategygame.engine.simulation.turn.systems.UpdateTerritorySystem
-import io.github.smiley4.strategygame.engine.simulation.turn.tools.SettlementValidation
-import io.github.smiley4.strategygame.engine.simulation.turn.tools.TileImprovementValidation
 
 /*
 
@@ -44,13 +41,10 @@ basis
 
 internal class TurnService(
     settings: GameSettings,
-    settlementValidation: SettlementValidation,
-    tileImprovementValidation: TileImprovementValidation,
 ) {
 
     private val commandHandlers = listOf(
-        CreateSettlementCommandHandler(settlementValidation),
-        CreateTileImprovementCommandHandler(tileImprovementValidation)
+        StartMapProjectCommandHandler(),
     )
 
     private val systems = listOf<GameSystem>(

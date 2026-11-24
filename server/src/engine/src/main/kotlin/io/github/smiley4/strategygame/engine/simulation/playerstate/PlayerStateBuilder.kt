@@ -4,15 +4,13 @@ import com.lectra.koson.ObjectType
 import com.lectra.koson.arr
 import com.lectra.koson.obj
 import io.github.smiley4.strategygame.engine.simulation.GameSettings
-import io.github.smiley4.strategygame.engine.simulation.gamestate.Entity
-import io.github.smiley4.strategygame.engine.simulation.gamestate.EntityComponent
-import io.github.smiley4.strategygame.engine.simulation.gamestate.GameStateContext
-import io.github.smiley4.strategygame.engine.simulation.gamestate.HexPosition
-import io.github.smiley4.strategygame.engine.simulation.gamestate.Realm
-import io.github.smiley4.strategygame.engine.simulation.gamestate.Route
-import io.github.smiley4.strategygame.engine.simulation.gamestate.Tile
-import io.github.smiley4.strategygame.engine.simulation.turn.tools.SettlementValidation
-import io.github.smiley4.strategygame.engine.simulation.turn.tools.TileImprovementValidation
+import io.github.smiley4.strategygame.engine.simulation.gamestate.domain.HexPosition
+import io.github.smiley4.strategygame.engine.simulation.gamestate.runtime.Entity
+import io.github.smiley4.strategygame.engine.simulation.gamestate.runtime.EntityComponent
+import io.github.smiley4.strategygame.engine.simulation.gamestate.runtime.GameStateContext
+import io.github.smiley4.strategygame.engine.simulation.gamestate.runtime.Realm
+import io.github.smiley4.strategygame.engine.simulation.gamestate.runtime.Route
+import io.github.smiley4.strategygame.engine.simulation.gamestate.runtime.Tile
 import io.github.smiley4.strategygame.shared.values.UserId
 
 /**
@@ -20,8 +18,6 @@ import io.github.smiley4.strategygame.shared.values.UserId
  */
 internal class PlayerStateBuilder(
     private val settings: GameSettings,
-    private val tileImprovementValidation: TileImprovementValidation,
-    private val settlementValidation: SettlementValidation,
 ) {
 
     fun build(game: GameStateContext, player: UserId): ObjectType {
@@ -73,11 +69,11 @@ internal class PlayerStateBuilder(
 
         val visibility = getVisibilityAt(tile, realm)
 
-        val tileImprovementLocationValidationResult = tileImprovementValidation.validateConstructionLocation(game, tile, realm)
-        val tileImprovementAvailableKeys = tileImprovementValidation.getValidForTile(tile)
-
-        val settlementTerrainValidationResult = settlementValidation.validateTerrain(tile)
-        val settlementValidationResult = settlementValidation.validate(game, tile, realm)
+//        val tileImprovementLocationValidationResult = tileImprovementValidation.validateConstructionLocation(game, tile, realm)
+//        val tileImprovementAvailableKeys = tileImprovementValidation.getValidForTile(tile)
+//
+//        val settlementTerrainValidationResult = settlementValidation.validateTerrain(tile)
+//        val settlementValidationResult = settlementValidation.validate(game, tile, realm)
 
         "id" to tile.id.id
         "visibility" to visibility.name
@@ -126,19 +122,19 @@ internal class PlayerStateBuilder(
                 }
             }
         }
-        "createSettlement" to hidden(visibility != Visibility.UNDISCOVERED) {
-            obj {
-                "valid" to (settlementValidationResult == null)
-                "validTerrain" to (settlementTerrainValidationResult == null
-                        && settlementValidationResult != SettlementValidation.FailureReason.ALREADY_OCCUPIED)
-            }
-        }
-        "createTileImprovement" to hidden(visibility != Visibility.UNDISCOVERED) {
-            obj {
-                "validLocation" to (tileImprovementLocationValidationResult == null)
-                "availableImprovementKeys" to arr[tileImprovementAvailableKeys.map { it.value }]
-            }
-        }
+//        "createSettlement" to hidden(visibility != Visibility.UNDISCOVERED) {
+//            obj {
+//                "valid" to (settlementValidationResult == null)
+//                "validTerrain" to (settlementTerrainValidationResult == null
+//                        && settlementValidationResult != SettlementValidation.FailureReason.ALREADY_OCCUPIED)
+//            }
+//        }
+//        "createTileImprovement" to hidden(visibility != Visibility.UNDISCOVERED) {
+//            obj {
+//                "validLocation" to (tileImprovementLocationValidationResult == null)
+//                "availableImprovementKeys" to arr[tileImprovementAvailableKeys.map { it.value }]
+//            }
+//        }
         "meta" to obj {
             "seed" to tile.meta.seed
         }

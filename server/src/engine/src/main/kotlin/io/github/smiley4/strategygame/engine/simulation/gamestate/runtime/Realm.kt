@@ -1,5 +1,7 @@
-package io.github.smiley4.strategygame.engine.simulation.gamestate
+package io.github.smiley4.strategygame.engine.simulation.gamestate.runtime
 
+import io.github.smiley4.strategygame.engine.simulation.gamestate.domain.Color
+import io.github.smiley4.strategygame.engine.simulation.gamestate.domain.HexPosition
 import io.github.smiley4.strategygame.shared.values.UserId
 import kotlin.random.Random
 

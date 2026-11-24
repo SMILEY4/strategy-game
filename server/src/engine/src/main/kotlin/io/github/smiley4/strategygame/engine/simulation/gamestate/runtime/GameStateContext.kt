@@ -1,4 +1,4 @@
-package io.github.smiley4.strategygame.engine.simulation.gamestate
+package io.github.smiley4.strategygame.engine.simulation.gamestate.runtime
 
 import io.github.smiley4.strategygame.shared.values.GameId
 

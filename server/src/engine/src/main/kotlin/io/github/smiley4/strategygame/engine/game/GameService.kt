@@ -1,6 +1,6 @@
 package io.github.smiley4.strategygame.engine.game
 
-import io.github.smiley4.strategygame.engine.simulation.gamestate.PlayerCommand
+import io.github.smiley4.strategygame.engine.simulation.gamestate.runtime.PlayerCommand
 import io.github.smiley4.strategygame.shared.values.GameId
 import io.github.smiley4.strategygame.shared.values.MatchId
 import io.github.smiley4.strategygame.shared.values.UserId

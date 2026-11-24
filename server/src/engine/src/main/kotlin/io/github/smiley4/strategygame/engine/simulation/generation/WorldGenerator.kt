@@ -1,20 +1,19 @@
 package io.github.smiley4.strategygame.engine.simulation.generation
 
 import io.github.smiley4.strategygame.engine.simulation.GameSettings
-import io.github.smiley4.strategygame.engine.simulation.gamestate.GameStateContext
+import io.github.smiley4.strategygame.engine.simulation.gamestate.runtime.GameStateContext
 import io.github.smiley4.strategygame.engine.simulation.generation.passes.realms.RealmGenerationPass
 import io.github.smiley4.strategygame.engine.simulation.generation.passes.spawns.SpawnGenerationPass
 import io.github.smiley4.strategygame.engine.simulation.generation.passes.terrain.TerrainGenerationPass
-import io.github.smiley4.strategygame.engine.simulation.turn.tools.SettlementValidation
 import io.github.smiley4.strategygame.shared.values.GameId
 import io.github.smiley4.strategygame.shared.values.UserId
 
-internal class WorldGenerator(settlementValidation: SettlementValidation, settings: GameSettings) {
+internal class WorldGenerator(settings: GameSettings) {
 
     private val generationPasses = listOf(
         TerrainGenerationPass(settings),
         RealmGenerationPass(),
-        SpawnGenerationPass(settlementValidation, settings)
+        SpawnGenerationPass(settings)
     )
 
     fun generate(id: GameId, players: Collection<UserId>): GameStateContext {

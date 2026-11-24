@@ -1,4 +1,4 @@
-package io.github.smiley4.strategygame.engine.simulation.gamestate
+package io.github.smiley4.strategygame.engine.simulation.gamestate.domain
 
 import kotlin.random.Random
 

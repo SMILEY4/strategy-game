@@ -10,10 +10,8 @@ import io.github.smiley4.strategygame.engine.routing.GameWebsocketRoute.GameConn
 import io.github.smiley4.strategygame.engine.routing.GameWebsocketRoute.ServerGameMessage
 import io.github.smiley4.strategygame.engine.routing.GameWebsocketRoute.handleMessage
 import io.github.smiley4.strategygame.engine.routing.GameWebsocketRoute.handleOpen
-import io.github.smiley4.strategygame.engine.simulation.gamestate.Entity
-import io.github.smiley4.strategygame.engine.simulation.gamestate.TileImprovementKey
-import io.github.smiley4.strategygame.engine.simulation.gamestate.HexPosition
-import io.github.smiley4.strategygame.engine.simulation.gamestate.PlayerCommand
+import io.github.smiley4.strategygame.engine.simulation.gamestate.domain.HexPosition
+import io.github.smiley4.strategygame.engine.simulation.gamestate.runtime.PlayerCommand
 import io.github.smiley4.strategygame.shared.infrastructure.AuthenticatedUserId
 import io.github.smiley4.strategygame.shared.values.GameId
 import io.github.smiley4.strategygame.shared.values.UserId
@@ -103,41 +101,18 @@ internal sealed interface PlayerCommandDto {
 
 
     @Serializable
-    @SerialName("CreateSettlement")
-    class CreateSettlement(
+    @SerialName("StartMapProject")
+    class StartMapProject(
         val q: Int,
         val r: Int,
-        val name: String
     ) : PlayerCommandDto {
 
-        override fun toDomain(user: UserId) = PlayerCommand.CreateSettlement(
+        override fun toDomain(user: UserId) = PlayerCommand.StartMapProject(
             playerId = user,
             location = HexPosition(
                 q = this.q,
                 r = this.r,
             ),
-            name = this.name
-        )
-    }
-
-
-    @Serializable
-    @SerialName("CreateTileImprovement")
-    class CreateTileImprovement(
-        val q: Int,
-        val r: Int,
-        val settlementEntityId: Int,
-        val improvementKey: String,
-    ) : PlayerCommandDto {
-
-        override fun toDomain(user: UserId) = PlayerCommand.CreateTileImprovement(
-            playerId = user,
-            location = HexPosition(
-                q = this.q,
-                r = this.r,
-            ),
-            settlement = Entity.Id(this.settlementEntityId),
-            improvementKey = TileImprovementKey(this.improvementKey),
         )
     }
 

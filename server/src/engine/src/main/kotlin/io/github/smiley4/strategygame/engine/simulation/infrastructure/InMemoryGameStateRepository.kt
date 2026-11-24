@@ -1,6 +1,6 @@
 package io.github.smiley4.strategygame.engine.simulation.infrastructure
 
-import io.github.smiley4.strategygame.engine.simulation.gamestate.GameStateContext
+import io.github.smiley4.strategygame.engine.simulation.gamestate.runtime.GameStateContext
 import io.github.smiley4.strategygame.engine.simulation.GameStateRepository
 import io.github.smiley4.strategygame.shared.values.GameId
 

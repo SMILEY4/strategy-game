@@ -1,6 +1,6 @@
 package io.github.smiley4.strategygame.engine.simulation.generation.tools
 
-import io.github.smiley4.strategygame.engine.simulation.gamestate.HexPosition
+import io.github.smiley4.strategygame.engine.simulation.gamestate.domain.HexPosition
 import kotlin.math.floor
 import kotlin.math.max
 import kotlin.math.min

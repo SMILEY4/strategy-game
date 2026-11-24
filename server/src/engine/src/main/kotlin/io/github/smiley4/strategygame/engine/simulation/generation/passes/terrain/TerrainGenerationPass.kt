@@ -1,10 +1,10 @@
 package io.github.smiley4.strategygame.engine.simulation.generation.passes.terrain
 
 import io.github.smiley4.strategygame.engine.simulation.GameSettings
-import io.github.smiley4.strategygame.engine.simulation.gamestate.GameStateContext
-import io.github.smiley4.strategygame.engine.simulation.gamestate.HexPosition
-import io.github.smiley4.strategygame.engine.simulation.gamestate.Tile
-import io.github.smiley4.strategygame.engine.simulation.gamestate.distance
+import io.github.smiley4.strategygame.engine.simulation.gamestate.runtime.GameStateContext
+import io.github.smiley4.strategygame.engine.simulation.gamestate.domain.HexPosition
+import io.github.smiley4.strategygame.engine.simulation.gamestate.runtime.Tile
+import io.github.smiley4.strategygame.engine.simulation.gamestate.domain.distance
 import io.github.smiley4.strategygame.engine.simulation.generation.GenerationContext
 import io.github.smiley4.strategygame.engine.simulation.generation.passes.GenerationPass
 import io.github.smiley4.strategygame.engine.simulation.generation.tools.FastNoiseLite

@@ -1,7 +1,7 @@
 package io.github.smiley4.strategygame.engine.simulation
 
 import com.lectra.koson.ObjectType
-import io.github.smiley4.strategygame.engine.simulation.gamestate.PlayerCommand
+import io.github.smiley4.strategygame.engine.simulation.gamestate.runtime.PlayerCommand
 import io.github.smiley4.strategygame.engine.simulation.generation.WorldGenerator
 import io.github.smiley4.strategygame.engine.simulation.playerstate.PlayerStateBuilder
 import io.github.smiley4.strategygame.engine.simulation.turn.TurnService

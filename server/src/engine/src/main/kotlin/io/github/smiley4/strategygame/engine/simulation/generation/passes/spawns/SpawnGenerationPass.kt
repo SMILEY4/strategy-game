@@ -1,14 +1,13 @@
 package io.github.smiley4.strategygame.engine.simulation.generation.passes.spawns
 
 import io.github.smiley4.strategygame.engine.simulation.GameSettings
-import io.github.smiley4.strategygame.engine.simulation.gamestate.GameStateContext
-import io.github.smiley4.strategygame.engine.simulation.gamestate.HexPosition
-import io.github.smiley4.strategygame.engine.simulation.gamestate.Tile
-import io.github.smiley4.strategygame.engine.simulation.gamestate.distance
-import io.github.smiley4.strategygame.engine.simulation.gamestate.iterateCircle
+import io.github.smiley4.strategygame.engine.simulation.gamestate.domain.HexPosition
+import io.github.smiley4.strategygame.engine.simulation.gamestate.domain.distance
+import io.github.smiley4.strategygame.engine.simulation.gamestate.domain.iterateCircle
+import io.github.smiley4.strategygame.engine.simulation.gamestate.runtime.GameStateContext
+import io.github.smiley4.strategygame.engine.simulation.gamestate.runtime.Tile
 import io.github.smiley4.strategygame.engine.simulation.generation.GenerationContext
 import io.github.smiley4.strategygame.engine.simulation.generation.passes.GenerationPass
-import io.github.smiley4.strategygame.engine.simulation.turn.tools.SettlementValidation
 import io.github.smiley4.strategygame.shared.utils.repeatUntil
 
 
@@ -16,7 +15,6 @@ import io.github.smiley4.strategygame.shared.utils.repeatUntil
  * Picks realm spawn locations
  */
 internal class SpawnGenerationPass(
-    private val settlementValidation: SettlementValidation,
     private val settings: GameSettings
 ) : GenerationPass {
 
@@ -84,9 +82,9 @@ internal class SpawnGenerationPass(
                     countLand++
                 }
 
-                if (settlementValidation.validateTerrain(tile) == null) {
-                    countValid++
-                }
+//                if (settlementValidation.validateTerrain(tile) == null) {
+//                    countValid++
+//                }
             }
         }
 

@@ -1,7 +1,7 @@
 package io.github.smiley4.strategygame.engine.simulation.turn.commands
 
-import io.github.smiley4.strategygame.engine.simulation.gamestate.GameStateContext
-import io.github.smiley4.strategygame.engine.simulation.gamestate.PlayerCommand
+import io.github.smiley4.strategygame.engine.simulation.gamestate.runtime.GameStateContext
+import io.github.smiley4.strategygame.engine.simulation.gamestate.runtime.PlayerCommand
 import kotlin.reflect.KClass
 
 internal interface CommandHandler<T : PlayerCommand> {

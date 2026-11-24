@@ -1,10 +1,9 @@
 package io.github.smiley4.strategygame.engine.game.domain
 
 import io.github.smiley4.strategygame.engine.game.SubmitTurnError
-import io.github.smiley4.strategygame.engine.simulation.gamestate.PlayerCommand
+import io.github.smiley4.strategygame.engine.simulation.gamestate.runtime.PlayerCommand
 import io.github.smiley4.strategygame.shared.values.GameId
 import io.github.smiley4.strategygame.shared.values.UserId
-import net.logstash.logback.stacktrace.StackElementFilter.any
 
 /**
  * Aggregate for a single game instance. Tracks players and pending turn commands.

@@ -1,7 +1,7 @@
 package io.github.smiley4.strategygame.engine.simulation.turn.tools
 
-import io.github.smiley4.strategygame.engine.simulation.gamestate.HexPosition
-import io.github.smiley4.strategygame.engine.simulation.gamestate.Tile
+import io.github.smiley4.strategygame.engine.simulation.gamestate.domain.HexPosition
+import io.github.smiley4.strategygame.engine.simulation.gamestate.runtime.Tile
 import java.util.PriorityQueue
 import kotlin.collections.isNotEmpty
 
