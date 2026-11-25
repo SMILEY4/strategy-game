@@ -10,6 +10,7 @@ import io.github.smiley4.strategygame.engine.routing.GameWebsocketRoute.GameConn
 import io.github.smiley4.strategygame.engine.routing.GameWebsocketRoute.ServerGameMessage
 import io.github.smiley4.strategygame.engine.routing.GameWebsocketRoute.handleMessage
 import io.github.smiley4.strategygame.engine.routing.GameWebsocketRoute.handleOpen
+import io.github.smiley4.strategygame.engine.simulation.gamestate.content.MapProjectDefinition
 import io.github.smiley4.strategygame.engine.simulation.gamestate.domain.HexPosition
 import io.github.smiley4.strategygame.engine.simulation.gamestate.runtime.PlayerCommand
 import io.github.smiley4.strategygame.shared.infrastructure.AuthenticatedUserId
@@ -105,14 +106,16 @@ internal sealed interface PlayerCommandDto {
     class StartMapProject(
         val q: Int,
         val r: Int,
+        val definition: String,
     ) : PlayerCommandDto {
 
         override fun toDomain(user: UserId) = PlayerCommand.StartMapProject(
             playerId = user,
-            location = HexPosition(
+            position = HexPosition(
                 q = this.q,
                 r = this.r,
             ),
+            definition = MapProjectDefinition.Key(this.definition)
         )
     }
 

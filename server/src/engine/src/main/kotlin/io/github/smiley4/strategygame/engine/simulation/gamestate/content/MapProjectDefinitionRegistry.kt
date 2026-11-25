@@ -112,4 +112,8 @@ class MapProjectDefinitionRegistry {
         return definitions.first { it.key == key }
     }
 
+    fun getOrNull(key: MapProjectDefinition.Key): MapProjectDefinition? {
+        return definitions.find { it.key == key }
+    }
+
 }
