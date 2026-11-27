@@ -13,7 +13,7 @@ class MapProjectDefinitionRegistry {
     }
 
     private val definitions = listOf(
-        mapProjectDefinition(KEY_SETTLEMENT) {
+        mapProjectDefinition(KEY_SETTLEMENT, EntityDefinitionRegistry.KEY_SETTLEMENT) {
             allOf {
                 // Check terrain.
                 thisTile { biome(Tile.Biome.GRASSLAND) }
@@ -38,7 +38,7 @@ class MapProjectDefinitionRegistry {
                 }
             }
         },
-        mapProjectDefinition(KEY_MINE) {
+        mapProjectDefinition(KEY_MINE, EntityDefinitionRegistry.KEY_MINE) {
             allOf {
                 // Check terrain.
                 thisTile { hasResource(Tile.Resource.METAL) }
@@ -54,7 +54,7 @@ class MapProjectDefinitionRegistry {
                 }
             }
         },
-        mapProjectDefinition(KEY_QUARRY) {
+        mapProjectDefinition(KEY_QUARRY, EntityDefinitionRegistry.KEY_QUARRY) {
             allOf {
                 // Check terrain.
                 thisTile { hasResource(Tile.Resource.STONE) }
@@ -70,7 +70,7 @@ class MapProjectDefinitionRegistry {
                 }
             }
         },
-        mapProjectDefinition(KEY_FARMSTEAD) {
+        mapProjectDefinition(KEY_FARMSTEAD, EntityDefinitionRegistry.KEY_FARMSTEAD) {
             allOf {
                 // Check terrain.
                 thisTile { biome(Tile.Biome.GRASSLAND) }
@@ -90,7 +90,7 @@ class MapProjectDefinitionRegistry {
                 }
             }
         },
-        mapProjectDefinition(KEY_CASTLE) {
+        mapProjectDefinition(KEY_CASTLE, EntityDefinitionRegistry.KEY_CASTLE) {
             allOf {
                 // Check terrain.
                 thisTile { biome(Tile.Biome.GRASSLAND) }

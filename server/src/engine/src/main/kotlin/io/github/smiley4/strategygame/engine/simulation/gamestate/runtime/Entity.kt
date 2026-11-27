@@ -1,5 +1,6 @@
 package io.github.smiley4.strategygame.engine.simulation.gamestate.runtime
 
+import io.github.smiley4.strategygame.engine.simulation.gamestate.content.EntityDefinition
 import io.github.smiley4.strategygame.engine.simulation.gamestate.domain.HexPosition
 import kotlin.random.Random
 import kotlin.reflect.jvm.javaType
@@ -7,6 +8,7 @@ import kotlin.reflect.typeOf
 
 data class Entity(
     val id: Id,
+    val definition: EntityDefinition.Key,
     val owner: Realm.Id?,
     val position: HexPosition,
     val components: List<EntityComponent>,
@@ -28,34 +30,14 @@ data class Entity(
         return components.filterIsInstance<T>().firstOrNull()
     }
 
-    inline fun <reified T1 : EntityComponent, reified T2 : EntityComponent> getComponentsOrNull(): Pair<T1, T2>? {
-        val component1 = getComponentOrNull<T1>()
-        val component2 = getComponentOrNull<T2>()
-        if (component1 == null || component2 == null) {
-            return null
-        } else {
-            return Pair(component1, component2)
-        }
-    }
-
-    inline fun <
-            reified T1 : EntityComponent,
-            reified T2 : EntityComponent,
-            reified T3 : EntityComponent
-            > getComponentsOrNull(): Triple<T1, T2, T3>? {
-        val component1 = getComponentOrNull<T1>()
-        val component2 = getComponentOrNull<T2>()
-        val component3 = getComponentOrNull<T3>()
-        if (component1 == null || component2 == null || component3 == null) {
-            return null
-        } else {
-            return Triple(component1, component2, component3)
-        }
-    }
-
 }
 
 
 sealed interface EntityComponent {
-    data class Control(val amount: Float) : EntityComponent
+
+    class ConstructionProgress(
+        var turnsRemaining: Int,
+        val result: EntityDefinition.Key
+    ) : EntityComponent
+
 }

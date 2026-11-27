@@ -10,9 +10,10 @@ annotation class MapProjectDsl
 
 fun mapProjectDefinition(
     key: MapProjectDefinition.Key,
+    result: EntityDefinition.Key,
     block: ConditionScope.() -> MapProjectDefinition.Condition,
 ): MapProjectDefinition {
-    return MapProjectDefinition(key, ConditionScope().block())
+    return MapProjectDefinition(key, ConditionScope().block(), result)
 }
 
 @MapProjectDsl

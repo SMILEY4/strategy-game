@@ -1,12 +1,17 @@
 package io.github.smiley4.strategygame.engine.simulation.turn.commands
 
+import io.github.smiley4.strategygame.engine.simulation.gamestate.content.EntityDefinition
+import io.github.smiley4.strategygame.engine.simulation.gamestate.content.EntityDefinitionRegistry
 import io.github.smiley4.strategygame.engine.simulation.gamestate.content.MapProjectDefinition
 import io.github.smiley4.strategygame.engine.simulation.gamestate.content.MapProjectDefinitionRegistry
+import io.github.smiley4.strategygame.engine.simulation.gamestate.runtime.Entity
+import io.github.smiley4.strategygame.engine.simulation.gamestate.runtime.EntityComponent
 import io.github.smiley4.strategygame.engine.simulation.gamestate.runtime.GameStateContext
 import io.github.smiley4.strategygame.engine.simulation.gamestate.runtime.PlayerCommand
 
 internal class StartMapProjectCommandHandler(
-    private val mapProjectDefinitionRegistry: MapProjectDefinitionRegistry
+    private val mapProjectDefinitionRegistry: MapProjectDefinitionRegistry,
+    private val entityDefinitionRegistry: EntityDefinitionRegistry
 ) : CommandHandler<PlayerCommand.StartMapProject> {
 
     override val commandType = PlayerCommand.StartMapProject::class
@@ -16,41 +21,40 @@ internal class StartMapProjectCommandHandler(
         val tile = gameState.tiles.find { it.position == command.position }
             ?: throw IllegalArgumentException("Could not find tile for command (${command.position})")
 
-        val definition = mapProjectDefinitionRegistry.getOrNull(command.definition)
+        val realm = gameState.realms.find { it.user == command.playerId }
+            ?: throw IllegalArgumentException("Could not find realm for command (${command.playerId})")
+
+        val mapProjectDefinition = mapProjectDefinitionRegistry.getOrNull(command.definition)
             ?: throw IllegalArgumentException("Could not find definition for command (${command.definition})")
 
+        val valid = mapProjectDefinition.condition.matches(
+            MapProjectDefinition.MatchContext(
+                game = gameState,
+                location = command.position,
+                player = command.playerId,
+                entityDefinitions = emptyMap(),
+            )
+        )
+        if (!valid) {
+            throw IllegalArgumentException("Project with command not valid")
+        }
 
-        // todo:
-        //  get definition
-        //  match condition
-        //  create entity for project (with duration until completion)
+        val entityDefinition = entityDefinitionRegistry.get(EntityDefinitionRegistry.KEY_MAP_PROJECT) as EntityDefinition.MapProject
 
-//        val realm = gameState.realms.first { it.user == command.playerId }
-//        val targetTile = gameState.tiles.first { it.position == command.location }
-//
-//        // validate
-//        val validationResult = settlementValidation.validate(gameState, command.location, realm.id)
-//        if (validationResult != null) {
-//            throw IllegalArgumentException("Invalid settlement command : $validationResult")
-//        }
-//
-//        // create settlement
-//        val settlement = Entity(
-//            id = Entity.Id(),
-//            owner = realm.id,
-//            components = listOf(
-//                EntityComponent.Position(tile = targetTile.ref()),
-//                EntityComponent.Settlement(name = command.name.trim(), isRealmCapital = true),
-//                EntityComponent.Control(amount = 6f)
-//            )
-//        )
-//        gameState.entities.add(settlement)
-//
-//        // set realm phase
-//        realm.phase = RealmPhase.ESTABLISHED
-//
-//        // mark tile immediately as owned
-//        targetTile.political.ownerRealm = realm.id
+        val entity = Entity(
+            id = Entity.Id(),
+            definition = entityDefinition.key,
+            owner = realm.id,
+            position = tile.position,
+            components = listOf(
+                EntityComponent.ConstructionProgress(
+                    turnsRemaining = entityDefinition.duration,
+                    result = mapProjectDefinition.result
+                )
+            ),
+        )
+
+        gameState.entities.add(entity)
 
     }
 }
