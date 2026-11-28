@@ -1,5 +1,6 @@
 plugins {
     alias(libs.plugins.kotlin.jvm)
+    `java-test-fixtures`
     alias(libs.plugins.detekt)
     alias(libs.plugins.versions)
     alias(libs.plugins.dependencycheck)
@@ -27,4 +28,9 @@ dependencies {
     testImplementation(libs.kotest.runner.junit5)
     testImplementation(libs.kotest.assertions.core)
     testImplementation(libs.mockk)
+    testImplementation(sourceSets["testFixtures"].output)
+
+    testFixturesImplementation(libs.kotest.assertions.core)
+    testFixturesImplementation(libs.koin.core)
+    testFixturesImplementation(libs.koson)
 }
