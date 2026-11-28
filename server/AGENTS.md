@@ -1,4 +1,79 @@
-# Server Architecture
+# Server Agent Instructions
+
+These instructions supplement the repository-level `AGENTS.md`.
+
+## Working Directory
+
+Run server commands from `server/`, where the Gradle wrapper is located:
+
+```sh
+./gradlew build
+./gradlew test
+```
+
+Do not assume the application server is running unless the task explicitly requires it.
+
+## Verification
+
+Use the narrowest relevant check first:
+
+```sh
+./gradlew classes
+./gradlew detekt
+./gradlew test
+./gradlew check detekt
+```
+
+Tests use Kotest and JUnit Platform. The engine scenario testkit lives in
+`src/engine/src/testFixtures` and uses the real engine Koin module. Prefer those
+fixtures for simulation integration tests instead of constructing `TurnService`,
+`SimulationService`, or their dependencies manually.
+
+## Verification Contract
+
+Use the narrowest check that answers the current question:
+
+| Question | Command |
+| --- | --- |
+| Does production code compile? | `/compile` or `./gradlew classes` |
+| Does the code satisfy Detekt? | `/style` or `./gradlew detekt` |
+| Does behavior work? | `/test` or `./gradlew test` |
+| Is the server ready for integration? | `/check` or `./gradlew check detekt` |
+| Why did one test fail? | `/test-failure` |
+
+The standard OpenCode commands use quiet, plain Gradle output to conserve
+context. Failure diagnosis intentionally removes `--quiet` and adds
+`--stacktrace`. Do not claim a check passed unless its command completed
+successfully. If a check was not run or was blocked, report that explicitly.
+
+When a test fails, preserve the first failure, identify the narrowest affected
+module and test, rerun that test with `/test-failure`, and only then decide
+whether a code change is needed.
+
+## Architecture Rules
+
+- Keep domain behavior in its owning module.
+- Keep routes thin and delegate to services.
+- Resolve production dependencies through Koin in integration tests.
+- Preserve the keyed game lock around game mutations.
+- Use kotlinx serialization for public protocol data.
+- Treat event delivery as in-process and non-durable.
+
+## Simulation Tests
+
+Simulation scenarios should normally exercise the production turn pipeline.
+Use hand-authored state for focused mechanics and generated state for broader
+world behavior. Prefer named players, realms, tiles, and entities over raw IDs.
+
+The test fixtures support both:
+
+- Direct execution through the Koin-resolved `TurnService`.
+- Higher-level execution through `GameService.create` and `submitTurn`.
+
+Do not add ArangoDB setup or requirements for current server tests; it is not
+part of the active simulation path yet.
+
+## Architecture Reference
 
 This is the backend architecture reference for agents and contributors. Prefer
 existing patterns here over introducing new application-wide conventions.
@@ -9,7 +84,8 @@ existing patterns here over introducing new application-wide conventions.
 - Ktor with the Netty engine.
 - Application entry point: `Application.module()` in `application`.
 - Default bind address is `localhost:8080`; `HOST` overrides the host.
-- JSON uses `kotlinx-serialization-json`. Jackson is only used by the ArangoDB  client adapter.
+- JSON uses `kotlinx-serialization-json`. Jackson is only used by the ArangoDB
+  client adapter.
 - Koin is the dependency injection container.
 
 ## Modules
@@ -46,7 +122,7 @@ All HTTP and WebSocket routes are under `/api`:
 - `/api/api.json` and `/api/swagger`: generated API documentation.
 
 Routes should remain thin: decode input, obtain authenticated properties, call a
-service, and encode the result. Business rules belong in domain services,
+service, and encode the response. Business rules belong in domain services,
 aggregates, or validation classes.
 
 ## General Process Flow
@@ -64,12 +140,12 @@ transport request
 
 The transport layer should not own business state. It supplies trusted identity
 and typed input to a service. The service coordinates the operation and is the
-boundary for authorization, aggregate loading, synchronization, persistence,
-and event emission. Aggregates enforce invariants and state transitions; they
-should not know about Ktor or raw transport objects.
+boundary for authorization, persistence, synchronization, and event emission.
+Aggregates enforce invariants and state transitions; they should not know about
+Ktor or raw transport objects.
 
-Read operations generally load an aggregate, check the caller's visibility,
-and return a snapshot or projection. Write operations load state, validate and
+Read operations generally load an aggregate, check the caller's visibility, and
+return a snapshot or projection. Write operations load state, validate and
 mutate it, then save it while holding the relevant keyed lock. A successful
 write may also emit an event or produce a notification. Exceptions are
 translated at the HTTP/WebSocket boundary into the public error or protocol
@@ -101,8 +177,7 @@ engine removes the associated game and simulation state when one exists.
 The engine separates the game aggregate from the simulation state:
 
 - The game aggregate owns participants and the turn barrier: each participant
-  may submit once, and a turn is ready only after every participant has
-  submitted.
+  may submit once, and a turn is ready only after every participant has submitted.
 - The simulation state is the mutable world at one turn. Broadly it contains
   realms, tiles, entities, and routes.
 - The simulation service owns world generation, turn execution, state storage,
@@ -110,11 +185,11 @@ The engine separates the game aggregate from the simulation state:
 
 ### Game Creation
 
-Creating a game allocates its identity and participant set, generates an
-initial world, and stores both the game metadata and simulation state. World
-generation is an ordered set of passes. The current broad phases are terrain,
-realm setup, and player spawn placement. Generation passes share a generation
-context and build the initial mutable game-state context.
+Creating a game allocates its identity and participant set, generates an initial
+world, and stores both the game metadata and simulation state. World generation
+is an ordered set of passes. The current broad phases are terrain, realm setup,
+and player spawn placement. Generation passes share a generation context and
+build the initial mutable game-state context.
 
 ### Turn Lifecycle
 
@@ -133,12 +208,12 @@ player commands
   -> build and send player views
 ```
 
-Commands are intent, not direct state mutations. A command handler validates
-the requested action against the current state and applies the resulting
-change. Common rules that affect the whole world belong in ordered systems;
-system order is part of simulation behavior and must remain explicit. Trigger
-processing is a planned stage and should consume simulation state and any
-turn-local events rather than introduce transport-side side effects.
+Commands are intent, not direct state mutations. A command handler validates the
+requested action against the current state and applies the resulting change.
+Common rules that affect the whole world belong in ordered systems; system order
+is part of simulation behavior and must remain explicit. Trigger processing is a
+planned stage and should consume simulation state and any turn-local events
+rather than introduce transport-side side effects.
 
 The entire turn is serialized per game using a keyed mutex. This prevents
 concurrent submissions from observing or modifying the same game between
@@ -217,8 +292,7 @@ The engine owns connection lookup and notifications through the shared
 
 ## Serialization and Errors
 
-- Public DTOs and protocol messages use `@Serializable` and kotlinx
-  serialization.
+- Public DTOs and protocol messages use `@Serializable` and kotlinx serialization.
 - `UserId`, `MatchId`, `GameId`, and `SessionToken` use Ktor-Plus parameter
   transcoders for route parameters.
 - HTTP failures use the serializable `HttpErrorResponse` shape: `status`,

@@ -1,0 +1,41 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "instructions": [
+    "AGENTS.md"
+  ],
+  "permission": {
+    "read": "allow",
+    "edit": "allow",
+    "glob": "allow",
+    "grep": "allow",
+    "list": "allow",
+    "lsp": "allow",
+    "skill": "allow",
+    "task": "allow",
+    "bash": {
+      "*": "ask",
+      "git status*": "allow",
+      "git diff*": "allow",
+      "git log*": "allow",
+      "./gradlew build": "allow",
+      "./gradlew check": "allow",
+      "./gradlew check detekt": "allow",
+      "./gradlew test": "allow",
+      "./gradlew classes": "allow",
+      "./gradlew detekt": "allow",
+      "./gradlew --console=plain --warning-mode=none --quiet check detekt": "allow",
+      "./gradlew --console=plain --warning-mode=none --quiet classes": "allow",
+      "./gradlew --console=plain --warning-mode=none --quiet detekt": "allow",
+      "./gradlew --console=plain --warning-mode=none --quiet test": "allow",
+      "./gradlew --console=plain --warning-mode=none --stacktrace :src:*:test": "allow",
+      "./gradlew --console=plain --warning-mode=none --stacktrace :src:*:test *": "allow",
+      "./gradlew :src:*:test": "allow",
+      "./gradlew :src:*:test *": "allow",
+      "git push*": "deny",
+      "git reset*": "deny",
+      "git clean*": "deny",
+      "rm *": "deny",
+      "rm -rf *": "deny"
+    }
+  }
+}
