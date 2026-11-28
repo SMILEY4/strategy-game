@@ -125,8 +125,8 @@ class EntityBuilder internal constructor(private val name: String) {
     val components = mutableListOf<EntityComponent>()
     private var construction: EntityComponent.ConstructionProject? = null
 
-    fun constructionProject(result: EntityDefinition.Key, workRemaining: Int, createdName: String? = null) {
-        construction = EntityComponent.ConstructionProject(result, workRemaining, createdName)
+    fun constructionProject(result: EntityDefinition.Key, workRemaining: Int) {
+        construction = EntityComponent.ConstructionProject(result, workRemaining)
     }
 
     fun component(component: EntityComponent) {

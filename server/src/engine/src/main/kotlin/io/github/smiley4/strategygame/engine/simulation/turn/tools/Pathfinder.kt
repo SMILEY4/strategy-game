@@ -5,7 +5,7 @@ import io.github.smiley4.strategygame.engine.simulation.gamestate.runtime.Tile
 import java.util.PriorityQueue
 import kotlin.collections.isNotEmpty
 
-class Pathfinder(private val calculateCost: (current: Tile, target: Tile) -> Float) {
+internal class Pathfinder(private val calculateCost: (current: Tile, target: Tile) -> Float) {
 
     data class Path(
         val tiles: List<Tile>,

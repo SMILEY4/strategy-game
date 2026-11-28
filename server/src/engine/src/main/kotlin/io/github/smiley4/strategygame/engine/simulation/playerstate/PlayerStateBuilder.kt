@@ -155,20 +155,6 @@ internal class PlayerStateBuilder(
             entity.components.map { component ->
                 when (component) {
                     is EntityComponent.Control -> Unit
-                    is EntityComponent.Settlement -> obj {
-                        "type" to "settlement"
-                        "name" to component.name
-                        "isRealmCapital" to component.isRealmCapital
-                    }
-                    is EntityComponent.TileImprovement -> obj {
-                        "type" to "tile-improvement"
-                        "key" to entity.definition.value
-                        "administeringSettlement" to component.administeringSettlement?.id
-                    }
-                    is EntityComponent.Production -> obj {
-                        "type" to "production"
-                        "output" to component.output.mapKeys { (resource, _) -> resource.name }
-                    }
                     is EntityComponent.ConstructionProject -> obj {
                         "type" to "construction-project"
                         "result" to component.result.value

@@ -1,5 +1,7 @@
 package io.github.smiley4.strategygame.engine.simulation.gamestate.domain
 
+import io.github.smiley4.strategygame.engine.simulation.turn.tools.CircularTileWalker
+import io.github.smiley4.strategygame.engine.simulation.turn.tools.NeighbourTileWalker
 import kotlin.math.abs
 
 data class HexPosition(
@@ -49,28 +51,10 @@ fun HexPosition.length(): Int {
     return (abs(this.q) + abs(this.r) + abs(this.s)) / 2
 }
 
-
 fun HexPosition.iterateCircle(radius: Int, consumer: (position: HexPosition) -> Unit) {
-    for (iq in (this.q - radius)..(this.q + radius)) {
-        for (ir in (this.r - radius)..(this.r + radius)) {
-            if (this.distance(iq, ir) <= radius) {
-                consumer(HexPosition(iq, ir))
-            }
-        }
-    }
+    CircularTileWalker(this, radius).walkPositions { consumer(it.current) }
 }
 
 fun HexPosition.iterateNeighbours(consumer: (position: HexPosition) -> Unit) {
-    for (offset in NEIGHBOUR_OFFSETS) {
-        consumer(this + offset)
-    }
+    NeighbourTileWalker(this).walkPositions { consumer(it.current) }
 }
-
-private val NEIGHBOUR_OFFSETS = arrayOf(
-    HexPosition(1, 0),
-    HexPosition(1, -1),
-    HexPosition(0, -1),
-    HexPosition(-1, 0),
-    HexPosition(-1, 1),
-    HexPosition(0, 1),
-)

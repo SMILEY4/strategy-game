@@ -5,7 +5,7 @@ import io.github.smiley4.strategygame.engine.simulation.gamestate.content.entity
 import io.github.smiley4.strategygame.engine.simulation.gamestate.runtime.Entity
 import io.github.smiley4.strategygame.engine.simulation.gamestate.runtime.EntityComponent
 
-class EntityConstructionFactory(
+internal class EntityConstructionFactory(
     private val definitions: EntityDefinitionRegistry,
 ) {
 

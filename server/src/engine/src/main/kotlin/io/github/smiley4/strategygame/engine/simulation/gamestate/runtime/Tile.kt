@@ -48,13 +48,6 @@ data class Tile(
         var conversion: TileConversion?,
     )
 
-    data class TileConversion(
-        /** The realm that will become owner (or null if tile converts to neutral) */
-        val targetRealm: Realm.Id?,
-        /** The current progress (in range 0 to 1) */
-        var progress: Float,
-    )
-
     data class ControlEntry(
         /** The entity acting as the source of the control */
         val entity: Entity.Id,
@@ -64,6 +57,13 @@ data class Tile(
         val settlement: Entity.Id?,
         /** The amount of control */
         val amount: Float,
+    )
+
+    data class TileConversion(
+        /** The realm that will become owner (or null if tile converts to neutral) */
+        val targetRealm: Realm.Id?,
+        /** The current progress (in range 0 to 1) */
+        var progress: Float,
     )
 
     enum class Elevation {
