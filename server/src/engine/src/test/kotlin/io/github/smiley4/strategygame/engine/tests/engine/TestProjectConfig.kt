@@ -1,8 +1,8 @@
-package io.github.smiley4.strategygame.engine
+package io.github.smiley4.strategygame.engine.tests.engine
 
 import com.lectra.koson.ObjectType
+import io.github.smiley4.strategygame.engine.dependenciesEngine
 import io.github.smiley4.strategygame.engine.game.domain.GameNotificationService
-import io.github.smiley4.strategygame.engine.game.infrastructure.WebsocketNotificationService
 import io.github.smiley4.strategygame.shared.eventbus.Event
 import io.github.smiley4.strategygame.shared.eventbus.ReadableEventBus
 import io.github.smiley4.strategygame.shared.eventbus.WritableEventBus

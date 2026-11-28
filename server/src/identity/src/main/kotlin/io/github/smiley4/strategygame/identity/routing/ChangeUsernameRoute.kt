@@ -34,6 +34,7 @@ private object ChangeUsernameRoute : KoinComponent {
 
     private val service by inject<UserService>()
 
+    @Suppress("detekt:ReturnCount")
     suspend fun handle(request: RouteRequest): RouteResponse {
         try {
             service.changeUsername(

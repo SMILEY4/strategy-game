@@ -1,4 +1,14 @@
-package io.github.smiley4.strategygame.engine.simulation.generation.tools 
+@file:Suppress(
+    "detekt:LongParameterList",
+    "detekt:LongMethod",
+    "detekt:LargeClass",
+    "detekt:CyclomaticComplexMethod",
+    "detekt:NestedBlockDepth",
+    "detekt:VariableNaming",
+    "detekt:NewLineAtEndOfFile",
+)
+
+package io.github.smiley4.strategygame.engine.simulation.generation.tools
 
 import kotlin.math.sqrt
 

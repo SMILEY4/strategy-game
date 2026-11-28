@@ -8,7 +8,6 @@ import io.github.smiley4.ktorplus.get
 import io.github.smiley4.strategygame.identity.auth.AuthService
 import io.github.smiley4.strategygame.identity.auth.GenerateOneTimeGrantError
 import io.github.smiley4.strategygame.identity.auth.domain.OneTimeToken
-import io.github.smiley4.strategygame.identity.auth.domain.SessionToken
 import io.github.smiley4.strategygame.identity.routing.RequestOneTimeGrantRoute.RouteRequest
 import io.github.smiley4.strategygame.identity.routing.RequestOneTimeGrantRoute.RouteResponse
 import io.github.smiley4.strategygame.identity.routing.RequestOneTimeGrantRoute.RouteResponse.Success.AuthDataResponse

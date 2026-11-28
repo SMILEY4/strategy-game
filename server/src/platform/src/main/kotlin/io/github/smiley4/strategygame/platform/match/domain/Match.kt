@@ -15,6 +15,7 @@ import io.github.smiley4.strategygame.shared.eventbus.WritableEventBus
  */
 enum class MatchState {
     CONFIGURING,
+    GENERATING,
     ACTIVE,
 }
 
@@ -80,6 +81,7 @@ internal class Match private constructor(
         if (participant == null || participant.role != MatchParticipantRole.OWNER) {
             throw GenerateGameError.NotAllowed()
         }
+        state = MatchState.GENERATING
         eventBus.emit(
             GameGenerationRequestedEvent(
                 matchId = this.id,
@@ -89,7 +91,7 @@ internal class Match private constructor(
     }
 
     fun attachGeneratedGame(gameId: GameId) {
-        if (state != MatchState.CONFIGURING) {
+        if (state != MatchState.GENERATING) {
             throw GenerateGameError.WrongMatchState()
         }
         this.gameId = gameId

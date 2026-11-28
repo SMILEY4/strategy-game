@@ -1,13 +1,11 @@
-package io.github.smiley4.strategygame.engine.tests
+package io.github.smiley4.strategygame.engine.tests.engine
 
-import io.github.smiley4.strategygame.engine.TestGameNotificationService
 import io.github.smiley4.strategygame.engine.game.DeleteGameError
 import io.github.smiley4.strategygame.engine.game.GameService
 import io.github.smiley4.strategygame.engine.game.SubmitTurnError
 import io.github.smiley4.strategygame.engine.game.domain.GameRepository
 import io.github.smiley4.strategygame.engine.simulation.GameStateRepository
 import io.github.smiley4.strategygame.engine.simulation.playerstate.PlayerStateBuilder
-import io.github.smiley4.strategygame.engine.testScope
 import io.github.smiley4.strategygame.shared.values.GameId
 import io.github.smiley4.strategygame.shared.values.MatchId
 import io.github.smiley4.strategygame.shared.values.UserId
@@ -49,9 +47,9 @@ class GameManagementTests : FreeSpec({
                     state.tiles.size shouldBeGreaterThan 0
                     state.realms.map { realm -> realm.color }.toSet() shouldHaveSize state.realms.size
                     state.realms.forEach { realm ->
-                        realm.color.red.toInt() in 0..255 shouldBe true
-                        realm.color.green.toInt() in 0..255 shouldBe true
-                        realm.color.blue.toInt() in 0..255 shouldBe true
+                        (realm.color.red.toInt() in 0..255) shouldBe true
+                        (realm.color.green.toInt() in 0..255) shouldBe true
+                        (realm.color.blue.toInt() in 0..255) shouldBe true
                     }
 
                     get<PlayerStateBuilder>().build(state, user1).pretty(3) shouldContain "\"color\""

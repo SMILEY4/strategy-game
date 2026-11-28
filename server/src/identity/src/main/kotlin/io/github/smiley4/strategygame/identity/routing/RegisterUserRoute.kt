@@ -32,6 +32,7 @@ private object RegisterUserRoute : KoinComponent {
 
     private val service by inject<UserService>()
 
+    @Suppress("detekt:ReturnCount")
     suspend fun handle(request: RouteRequest): RouteResponse {
         try {
             val userId = service.register(

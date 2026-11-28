@@ -17,6 +17,7 @@ class Pathfinder(private val calculateCost: (current: Tile, target: Tile) -> Flo
         val cost: Float
     )
 
+    @Suppress("detekt:ReturnCount", "detekt:LoopWithTooManyJumpStatements")
     fun find(tiles: List<Tile>, from: Tile.Ref, to: Tile.Ref): Path? {
 
         val tilesById = tiles.associateBy { it.id }

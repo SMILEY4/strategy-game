@@ -33,4 +33,6 @@ dependencies {
     testFixturesImplementation(libs.kotest.assertions.core)
     testFixturesImplementation(libs.koin.core)
     testFixturesImplementation(libs.koson)
+    testFixturesImplementation(libs.kotlinx.coroutines)
+    testFixturesImplementation(project(":src:shared"))
 }

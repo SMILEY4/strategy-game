@@ -26,6 +26,7 @@ class Game private constructor(
         pendingCommands = snapshot.pendingCommands.toMutableMap()
     )
 
+    @Suppress("detekt:ThrowsCount")
     fun submitTurn(player: UserId, commands: List<PlayerCommand>) {
         if (!players.contains(player)) {
             throw SubmitTurnError.NotParticipant()

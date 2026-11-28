@@ -34,6 +34,7 @@ private object ChangePasswordRoute : KoinComponent {
 
     private val service by inject<UserService>()
 
+    @Suppress("detekt:ReturnCount")
     fun handle(request: RouteRequest): RouteResponse {
         try {
             service.changePassword(

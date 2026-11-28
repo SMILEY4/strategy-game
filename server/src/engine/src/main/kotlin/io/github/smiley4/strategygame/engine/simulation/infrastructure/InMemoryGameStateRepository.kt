@@ -11,14 +11,17 @@ class InMemoryGameStateRepository : GameStateRepository {
 
     val gameContexts = mutableMapOf<GameId, GameStateContext>()
 
+    @Synchronized
     override fun load(gameId: GameId): GameStateContext? {
         return gameContexts[gameId]
     }
 
+    @Synchronized
     override fun save(gameId: GameId, game: GameStateContext) {
         gameContexts[gameId] = game
     }
 
+    @Synchronized
     override fun delete(gameId: GameId) {
         gameContexts.remove(gameId)
     }

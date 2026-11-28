@@ -44,8 +44,7 @@ internal object GameWebsocketRoute : KoinComponent {
     suspend fun handleOpen(context: WebSocketContext<GameConnection, ServerGameMessage>, connection: GameConnection) {
         try {
             service.connect(GameId(connection.gameId), connection.userId)
-        } catch (e: Exception) {
-            e.printStackTrace()
+        } catch (_: Exception) {
             context.connections().close(CloseReason(CloseReason.Codes.CANNOT_ACCEPT, "Error"))
         }
     }

@@ -1,4 +1,4 @@
-package io.github.smiley4.strategygame.engine
+package io.github.smiley4.strategygame.engine.tests.engine
 
 import org.koin.core.Koin
 import org.koin.core.parameter.ParametersDefinition

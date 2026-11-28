@@ -72,6 +72,7 @@ class MatchTests : FreeSpec({
 
                 val ownerId = UserId()
                 val matchId = service.create(ownerId, "Test Match")
+                service.generateGame(ownerId, matchId)
                 service.attachGame(matchId, GameId())
 
                 shouldThrow<JoinMatchError.WrongMatchState> {
@@ -118,6 +119,7 @@ class MatchTests : FreeSpec({
 
                 val ownerId = UserId()
                 val matchId = service.create(ownerId, "To Be Deleted")
+                service.generateGame(ownerId, matchId)
                 service.attachGame(matchId, GameId())
                 service.delete(ownerId, matchId)
 
@@ -160,7 +162,7 @@ class MatchTests : FreeSpec({
     }
 
     "generateGame" - {
-        "should emit event and keep match in configuring state" {
+        "should emit event and mark match as generating" {
             testScope {
                 val repository = get<MatchRepository>()
                 val service = get<MatchService>()
@@ -172,7 +174,7 @@ class MatchTests : FreeSpec({
 
                 repository.findById(matchId)?.toSnapshot()?.also {
                     it.gameId shouldBe null
-                    it.state shouldBe MatchState.CONFIGURING
+                    it.state shouldBe MatchState.GENERATING
                 }
             }
         }
@@ -197,6 +199,7 @@ class MatchTests : FreeSpec({
 
                 val ownerId = UserId()
                 val matchId = service.create(ownerId, "Active Match")
+                service.generateGame(ownerId, matchId)
                 service.attachGame(matchId, GameId())
 
                 shouldThrow<GenerateGameError.WrongMatchState> {
@@ -216,6 +219,7 @@ class MatchTests : FreeSpec({
                 val matchId = service.create(ownerId, "Ready Match")
                 val gameId = GameId()
 
+                service.generateGame(ownerId, matchId)
                 service.attachGame(matchId, gameId)
 
                 repository.findById(matchId)?.toSnapshot()?.also {
@@ -231,6 +235,7 @@ class MatchTests : FreeSpec({
 
                 val ownerId = UserId()
                 val matchId = service.create(ownerId, "Active Match")
+                service.generateGame(ownerId, matchId)
                 service.attachGame(matchId, GameId())
 
                 shouldThrow<GenerateGameError.WrongMatchState> {
@@ -262,8 +267,8 @@ class MatchTests : FreeSpec({
                 val match2 = service.create(userB, "User B Match")
                 service.join(userA, match2)
 
-                service.listMatches(userA) shouldContainExactly listOf(match1, match2)
-                service.listMatches(userB) shouldContainExactly listOf(match2)
+                service.listMatches(userA).map { it.id } shouldContainExactly listOf(match1, match2)
+                service.listMatches(userB).map { it.id } shouldContainExactly listOf(match2)
             }
         }
     }

@@ -20,7 +20,7 @@ class GameTests : FreeSpec({
             val matchId1 = service.create(userId, "Test Game 1")
             val matchId2 = service.create(userId, "Test Game 2")
 
-            service.listMatches(userId) shouldContainExactlyInAnyOrder listOf(matchId1, matchId2)
+            service.listMatches(userId).map { it.id } shouldContainExactlyInAnyOrder listOf(matchId1, matchId2)
         }
     }
 
@@ -34,13 +34,13 @@ class GameTests : FreeSpec({
                 val guest = UserId()
                 val gameId = service.create(owner, "Test Game")
 
-                service.listMatches(owner) shouldContainExactlyInAnyOrder listOf(gameId)
-                service.listMatches(guest) shouldContainExactlyInAnyOrder emptyList()
+                service.listMatches(owner).map { it.id } shouldContainExactlyInAnyOrder listOf(gameId)
+                service.listMatches(guest).map { it.id } shouldContainExactlyInAnyOrder emptyList()
 
                 service.join(guest, gameId)
 
-                service.listMatches(owner) shouldContainExactlyInAnyOrder listOf(gameId)
-                service.listMatches(guest) shouldContainExactlyInAnyOrder listOf(gameId)
+                service.listMatches(owner).map { it.id } shouldContainExactlyInAnyOrder listOf(gameId)
+                service.listMatches(guest).map { it.id } shouldContainExactlyInAnyOrder listOf(gameId)
             }
         }
 
@@ -56,8 +56,8 @@ class GameTests : FreeSpec({
                     service.join(guest, MatchId())
                 }
 
-                service.listMatches(owner) shouldContainExactlyInAnyOrder listOf(gameId)
-                service.listMatches(guest) shouldContainExactlyInAnyOrder emptyList()
+                service.listMatches(owner).map { it.id } shouldContainExactlyInAnyOrder listOf(gameId)
+                service.listMatches(guest).map { it.id } shouldContainExactlyInAnyOrder emptyList()
             }
         }
 
@@ -92,13 +92,13 @@ class GameTests : FreeSpec({
                 service.join(guest, gameId1)
                 service.join(guest, gameId2)
 
-                service.listMatches(owner) shouldContainExactlyInAnyOrder listOf(gameId1, gameId2)
-                service.listMatches(guest) shouldContainExactlyInAnyOrder listOf(gameId1, gameId2)
+                service.listMatches(owner).map { it.id } shouldContainExactlyInAnyOrder listOf(gameId1, gameId2)
+                service.listMatches(guest).map { it.id } shouldContainExactlyInAnyOrder listOf(gameId1, gameId2)
 
                 service.delete(owner, gameId1)
 
-                service.listMatches(owner) shouldContainExactlyInAnyOrder listOf(gameId2)
-                service.listMatches(guest) shouldContainExactlyInAnyOrder listOf(gameId2)
+                service.listMatches(owner).map { it.id } shouldContainExactlyInAnyOrder listOf(gameId2)
+                service.listMatches(guest).map { it.id } shouldContainExactlyInAnyOrder listOf(gameId2)
             }
         }
 
@@ -113,15 +113,15 @@ class GameTests : FreeSpec({
                 service.join(guest, gameId1)
                 service.join(guest, gameId2)
 
-                service.listMatches(owner) shouldContainExactlyInAnyOrder listOf(gameId1, gameId2)
-                service.listMatches(guest) shouldContainExactlyInAnyOrder listOf(gameId1, gameId2)
+                service.listMatches(owner).map { it.id } shouldContainExactlyInAnyOrder listOf(gameId1, gameId2)
+                service.listMatches(guest).map { it.id } shouldContainExactlyInAnyOrder listOf(gameId1, gameId2)
 
                 shouldThrow<DeleteMatchError.NotAllowed> {
                     service.delete(guest, gameId1)
                 }
 
-                service.listMatches(owner) shouldContainExactlyInAnyOrder listOf(gameId1, gameId2)
-                service.listMatches(guest) shouldContainExactlyInAnyOrder listOf(gameId1, gameId2)
+                service.listMatches(owner).map { it.id } shouldContainExactlyInAnyOrder listOf(gameId1, gameId2)
+                service.listMatches(guest).map { it.id } shouldContainExactlyInAnyOrder listOf(gameId1, gameId2)
             }
         }
 
@@ -136,15 +136,15 @@ class GameTests : FreeSpec({
                 service.join(guest, gameId1)
                 service.join(guest, gameId2)
 
-                service.listMatches(owner) shouldContainExactlyInAnyOrder listOf(gameId1, gameId2)
-                service.listMatches(guest) shouldContainExactlyInAnyOrder listOf(gameId1, gameId2)
+                service.listMatches(owner).map { it.id } shouldContainExactlyInAnyOrder listOf(gameId1, gameId2)
+                service.listMatches(guest).map { it.id } shouldContainExactlyInAnyOrder listOf(gameId1, gameId2)
 
                 shouldThrow<DeleteMatchError.NotFound> {
                     service.delete(guest, MatchId())
                 }
 
-                service.listMatches(owner) shouldContainExactlyInAnyOrder listOf(gameId1, gameId2)
-                service.listMatches(guest) shouldContainExactlyInAnyOrder listOf(gameId1, gameId2)
+                service.listMatches(owner).map { it.id } shouldContainExactlyInAnyOrder listOf(gameId1, gameId2)
+                service.listMatches(guest).map { it.id } shouldContainExactlyInAnyOrder listOf(gameId1, gameId2)
             }
         }
 

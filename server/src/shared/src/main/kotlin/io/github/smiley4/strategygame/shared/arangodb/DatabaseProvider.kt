@@ -1,7 +1,6 @@
 package io.github.smiley4.strategygame.shared.arangodb
 
 import com.arangodb.ArangoDBException
-import io.github.smiley4.strategygame.shared.arangodb.ArangoDatabase
 import kotlinx.coroutines.delay
 import java.util.concurrent.CompletionException
 import kotlin.time.Duration

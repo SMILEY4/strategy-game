@@ -12,11 +12,9 @@ import io.github.smiley4.strategygame.identity.auth.domain.SessionTokenError
 import io.github.smiley4.strategygame.identity.routing.LogOutRoute.RouteRequest
 import io.github.smiley4.strategygame.identity.routing.LogOutRoute.RouteResponse
 import io.github.smiley4.strategygame.shared.infrastructure.AuthenticatedToken
-import io.github.smiley4.strategygame.shared.infrastructure.AuthenticatedUserId
 import io.github.smiley4.strategygame.shared.utils.HttpErrorResponse
 import io.github.smiley4.strategygame.shared.utils.internalError
 import io.ktor.server.routing.Route
-import kotlinx.serialization.Serializable
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
 

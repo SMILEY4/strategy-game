@@ -24,8 +24,8 @@ import org.koin.core.component.inject
 internal fun Route.routeRequestSettlementName() {
     get<RouteRequest, RouteResponse>("", {
         description = "Generate a random new settlement name."
-    }) { request ->
-        RequestSettlementNameRoute.handle(request)
+    }) { _ ->
+        RequestSettlementNameRoute.handle()
     }
 }
 
@@ -34,9 +34,9 @@ private object RequestSettlementNameRoute : KoinComponent {
 
     private val service by inject<NameGenerator>()
 
-    fun handle(request: RouteRequest): RouteResponse {
+    fun handle(): RouteResponse {
         try {
-            val name = service.generateSettlementName();
+            val name = service.generateSettlementName()
             return RouteResponse.Success(
                 SettlementNameData(name)
             )

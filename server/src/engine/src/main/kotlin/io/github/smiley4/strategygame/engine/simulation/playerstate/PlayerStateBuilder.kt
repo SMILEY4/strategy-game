@@ -64,6 +64,7 @@ internal class PlayerStateBuilder(
         }
     }
 
+    @Suppress("detekt:UnusedParameter")
     fun tile(game: GameStateContext, tile: Tile, realm: Realm.Id) = obj {
 
         val visibility = getVisibilityAt(tile, realm)

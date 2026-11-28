@@ -33,6 +33,7 @@ private object GenerateGameRoute : KoinComponent {
 
     private val service by inject<MatchService>()
 
+    @Suppress("detekt:ReturnCount")
     suspend fun handle(request: RouteRequest): RouteResponse {
         try {
             service.generateGame(
@@ -50,7 +51,7 @@ private object GenerateGameRoute : KoinComponent {
                 is GenerateGameError.NotFound -> RouteResponse.NotFound()
                 is GenerateGameError.WrongMatchState -> RouteResponse.WrongMatchState()
             }
-        } catch (e: Exception) {
+        } catch (_: Exception) {
             return RouteResponse.InternalError()
         }
     }

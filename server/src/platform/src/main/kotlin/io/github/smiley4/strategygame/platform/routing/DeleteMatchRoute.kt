@@ -33,6 +33,7 @@ private object DeleteMatchRoute : KoinComponent {
 
     private val service by inject<MatchService>()
 
+    @Suppress("detekt:ReturnCount")
     suspend fun handle(request: RouteRequest): RouteResponse {
         try {
             service.delete(
@@ -49,7 +50,7 @@ private object DeleteMatchRoute : KoinComponent {
                 is DeleteMatchError.NotAllowed -> RouteResponse.NotAllowed()
                 is DeleteMatchError.NotFound -> RouteResponse.NotFound()
             }
-        } catch (e: Exception) {
+        } catch (_: Exception) {
             return RouteResponse.InternalError()
         }
     }

@@ -78,6 +78,7 @@ subprojects {
         }
     }
     tasks.withType<Detekt>().configureEach {
+        setSource(source.asFileTree.matching { exclude("**/FastNoiseLite.kt") })
         reports {
             html.required.set(true)
             md.required.set(true)

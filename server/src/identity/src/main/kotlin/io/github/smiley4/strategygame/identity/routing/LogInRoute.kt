@@ -36,6 +36,7 @@ private object LogInRoute : KoinComponent {
 
     private val service by inject<AuthService>()
 
+    @Suppress("detekt:ReturnCount")
     fun handle(request: RouteRequest): RouteResponse {
         try {
             val token = service.login(

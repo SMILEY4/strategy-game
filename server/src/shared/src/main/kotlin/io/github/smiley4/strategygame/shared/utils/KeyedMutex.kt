@@ -2,7 +2,6 @@ package io.github.smiley4.strategygame.shared.utils
 
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
-import kotlin.math.abs
 
 /**
  * Provides a mechanism to lock based on a value.
@@ -19,11 +18,10 @@ class KeyedMutex(private val stripes: Int = 1024) {
      * (by hashCode/equals) will be synchronized.
      */
     suspend fun <T> withLock(key: Any?, action: suspend () -> T): T {
-        val index = if (key == null) 0 else abs(key.hashCode() % stripes)
+        val index = if (key == null) 0 else Math.floorMod(key.hashCode(), stripes)
         return locks[index].withLock {
             action()
         }
     }
 
 }
-

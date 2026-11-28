@@ -9,5 +9,5 @@ open class DbEntity(
 	@field:Key val key: String? = null,
 ) {
 	@JsonIgnore
-	fun getKeyOrThrow() = key ?: throw Exception("Requested key of db-entity is null ($this)")
+	fun getKeyOrThrow() = key ?: error("Requested key of db-entity is null ($this)")
 }

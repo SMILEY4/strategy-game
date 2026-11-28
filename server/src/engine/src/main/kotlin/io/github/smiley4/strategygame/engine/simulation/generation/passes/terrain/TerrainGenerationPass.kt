@@ -97,7 +97,9 @@ internal class TerrainGenerationPass(private val settings: GameSettings) : Gener
             }
         }
 
-        return nearestChunkPosition ?: throw Exception("Could not find chunk position for tile at $tilePosition")
+        return nearestChunkPosition ?: error(
+            "Could not find chunk position for tile at $tilePosition"
+        )
     }
 
     private fun buildTilePositions(mapRadius: Int): List<HexPosition> {

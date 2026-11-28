@@ -12,15 +12,18 @@ internal class InMemorySessionRepository : SessionRepository {
 
     private val sessions = mutableListOf<SessionSnapshot>()
 
+    @Synchronized
     override fun save(session: Session) {
         sessions.removeIf { it.token == session.getToken() }
         sessions.add(session.toSnapshot())
     }
 
+    @Synchronized
     override fun delete(session: Session) {
         sessions.removeIf { it.token == session.getToken() }
     }
 
+    @Synchronized
     override fun findByToken(token: SessionToken): Session? {
         return sessions
             .find { it.token == token }

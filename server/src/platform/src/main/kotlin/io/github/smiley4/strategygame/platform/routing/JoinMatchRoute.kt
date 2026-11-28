@@ -33,6 +33,7 @@ private object JoinMatchRoute : KoinComponent {
 
     private val service by inject<MatchService>()
 
+    @Suppress("detekt:ReturnCount")
     suspend fun handle(request: RouteRequest): RouteResponse {
         try {
             service.join(

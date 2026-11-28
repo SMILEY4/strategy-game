@@ -2,11 +2,11 @@ package io.github.smiley4.strategygame.engine.testing
 
 import io.github.smiley4.strategygame.engine.game.GameService
 import io.github.smiley4.strategygame.engine.simulation.GameStateRepository
-import io.github.smiley4.strategygame.engine.simulation.gamestate.content.EntityDefinition
 import io.github.smiley4.strategygame.engine.simulation.gamestate.runtime.GameStateContext
 import io.github.smiley4.strategygame.engine.simulation.gamestate.runtime.PlayerCommand
 import io.github.smiley4.strategygame.engine.simulation.turn.TurnService
 import io.github.smiley4.strategygame.shared.values.GameId
+import io.github.smiley4.strategygame.shared.values.MatchId
 import io.github.smiley4.strategygame.shared.values.UserId
 import kotlinx.coroutines.runBlocking
 import org.koin.core.Koin
@@ -15,7 +15,7 @@ fun scenario(block: ScenarioBuilder.() -> Unit): Scenario =
     ScenarioBuilder().apply(block).build()
 
 class Scenario internal constructor(
-    private val application: SimulationTestApplication,
+    val application: SimulationTestApplication,
     var state: GameStateContext,
     val players: Map<String, UserId>,
     val realms: Map<String, io.github.smiley4.strategygame.engine.simulation.gamestate.runtime.Realm>,
@@ -25,7 +25,7 @@ class Scenario internal constructor(
 
     val koin: Koin get() = application.koin
     val gameStateRepository: GameStateRepository get() = koin.get()
-    val turnService: TurnService get() = koin.get()
+    internal val turnService: TurnService get() = koin.get()
     val gameService: GameService get() = koin.get()
     val notifications: RecordingGameNotificationService get() = koin.get()
 
@@ -52,7 +52,7 @@ class Scenario internal constructor(
     }
 
     fun createGame(): GameId = runBlocking {
-        val gameId = gameService.create(GameId(), players.values)
+        val gameId = gameService.create(MatchId(), players.values)
         val installedState = GameStateContext(
             id = gameId,
             turn = state.turn,

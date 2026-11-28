@@ -55,7 +55,6 @@ internal class GameServiceImpl(
         }
 
         try {
-
             val game = gameRepository.findById(gameId)
                 ?: throw ConnectToGameError.NotFound(gameId.id.toString())
             if(!game.isParticipant(player)) {
@@ -82,7 +81,11 @@ internal class GameServiceImpl(
             if (game.isTurnFinished()) {
                 val commands = game.getPendingCommands()
                 game.nextTurn()
-                val playerStates = simulationService.processTurn(game.getId(), commands, notificationService.getConnectedUsers(game.getId()))
+                val playerStates = simulationService.processTurn(
+                    game.getId(),
+                    commands,
+                    notificationService.getConnectedUsers(game.getId())
+                )
                 playerStates.forEach { (userId, state) ->
                     notificationService.sendGameState(game.getId(), userId, state)
                 }

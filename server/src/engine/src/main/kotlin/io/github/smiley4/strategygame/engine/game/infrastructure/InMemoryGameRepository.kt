@@ -12,15 +12,18 @@ class InMemoryGameRepository : GameRepository {
 
     val games = mutableListOf<GameSnapshot>()
 
+    @Synchronized
     override fun save(game: Game) {
         games.removeIf { it.id == game.getId() }
         games.add(game.toSnapshot())
     }
 
+    @Synchronized
     override fun delete(game: Game) {
         games.removeIf { it.id == game.getId() }
     }
 
+    @Synchronized
     override fun findById(gameId: GameId): Game? {
         return games
             .find { it.id == gameId }
