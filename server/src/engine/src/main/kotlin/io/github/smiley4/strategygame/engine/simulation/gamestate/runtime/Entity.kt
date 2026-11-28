@@ -1,14 +1,14 @@
 package io.github.smiley4.strategygame.engine.simulation.gamestate.runtime
 
-import io.github.smiley4.strategygame.engine.simulation.gamestate.content.EntityDefinition
+import io.github.smiley4.strategygame.engine.simulation.gamestate.content.entity.EntityDefinition
 import kotlin.random.Random
 
 /** Mutable simulation entity. Its shape is defined by [definition], its state by components. */
 class Entity(
     val id: Id,
+    var definition: EntityDefinition.Key,
     val owner: Realm.Id,
     var position: Tile.Ref,
-    var definition: EntityDefinition.Key,
     components: Collection<EntityComponent>,
 ) {
 
@@ -29,31 +29,13 @@ class Entity(
 }
 
 
-/** Runtime state shared by systems. Components should represent meaningful capabilities, not individual fields. */
+/** Runtime state shared by systems. */
 sealed interface EntityComponent {
 
-    data class Control(val amount: Float) : EntityComponent {
-        init {
-            require(amount >= 0f) { "Control amount must not be negative" }
-        }
-    }
-
-    data class Settlement(
-        val name: String,
-        val isRealmCapital: Boolean = false,
-    ) : EntityComponent
-
-    data class TileImprovement(
-        val administeringSettlement: Entity.Id?,
-    ) : EntityComponent
-
-    data class Production(
-        val output: Map<Tile.Resource, Float>,
-    ) : EntityComponent
+    data class Control(val amount: Float) : EntityComponent
 
     data class ConstructionProject(
         val result: EntityDefinition.Key,
         var workRemaining: Int,
-        val createdName: String? = null,
     ) : EntityComponent
 }

@@ -22,8 +22,8 @@ import io.github.smiley4.strategygame.engine.simulation.generation.WorldGenerato
 import io.github.smiley4.strategygame.engine.simulation.infrastructure.InMemoryGameStateRepository
 import io.github.smiley4.strategygame.engine.simulation.playerstate.PlayerStateBuilder
 import io.github.smiley4.strategygame.engine.simulation.turn.TurnService
-import io.github.smiley4.strategygame.engine.simulation.gamestate.content.EntityDefinitionRegistry
-import io.github.smiley4.strategygame.engine.simulation.gamestate.runtime.EntityFactory
+import io.github.smiley4.strategygame.engine.simulation.gamestate.content.entity.EntityDefinitionRegistry
+import io.github.smiley4.strategygame.engine.simulation.turn.tools.EntityConstructionFactory
 import io.github.smiley4.strategygame.shared.infrastructure.RoutingAuthConstants
 import io.ktor.server.auth.authenticate
 import io.ktor.server.routing.Route
@@ -50,7 +50,7 @@ fun Module.dependenciesEngine() {
 
 
     single { EntityDefinitionRegistry() }
-    single { EntityFactory(get()) }
+    single { EntityConstructionFactory(get()) }
     single<TurnService> { TurnService(get(), get()) }
     single<SimulationService> { SimulationService(get(), get(), get(), get()) }
     single<GameStateRepository> { InMemoryGameStateRepository() }

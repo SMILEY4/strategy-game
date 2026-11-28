@@ -2,11 +2,11 @@ package io.github.smiley4.strategygame.engine.simulation.turn.systems
 
 import io.github.smiley4.strategygame.engine.simulation.gamestate.runtime.Entity
 import io.github.smiley4.strategygame.engine.simulation.gamestate.runtime.EntityComponent
-import io.github.smiley4.strategygame.engine.simulation.gamestate.runtime.EntityFactory
+import io.github.smiley4.strategygame.engine.simulation.turn.tools.EntityConstructionFactory
 import io.github.smiley4.strategygame.engine.simulation.gamestate.runtime.GameStateContext
 
 internal class UpdateEntityConstructionSystem(
-    private val entityFactory: EntityFactory,
+    private val entityConstructionFactory: EntityConstructionFactory,
 ) : GameSystem {
 
     override fun execute(gameState: GameStateContext) {
@@ -23,7 +23,7 @@ internal class UpdateEntityConstructionSystem(
     }
 
     private fun complete(constructionProjectEntity: Entity, gameState: GameStateContext) {
-        val replacement = entityFactory.create(constructionProjectEntity)
+        val replacement = entityConstructionFactory.create(constructionProjectEntity)
         gameState.entities.remove(constructionProjectEntity)
         gameState.entities.add(replacement)
     }

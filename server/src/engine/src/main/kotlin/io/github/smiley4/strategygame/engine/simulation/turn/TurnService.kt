@@ -1,7 +1,7 @@
 package io.github.smiley4.strategygame.engine.simulation.turn
 
-import io.github.smiley4.strategygame.engine.simulation.gamestate.content.EntityDefinitionRegistry
-import io.github.smiley4.strategygame.engine.simulation.gamestate.runtime.EntityFactory
+import io.github.smiley4.strategygame.engine.simulation.gamestate.content.entity.EntityDefinitionRegistry
+import io.github.smiley4.strategygame.engine.simulation.turn.tools.EntityConstructionFactory
 import io.github.smiley4.strategygame.engine.simulation.gamestate.runtime.GameStateContext
 import io.github.smiley4.strategygame.engine.simulation.gamestate.runtime.PlayerCommand
 import io.github.smiley4.strategygame.engine.simulation.turn.commands.CommandHandler
@@ -41,7 +41,7 @@ basis
 
 internal class TurnService(
     entityDefinitions: EntityDefinitionRegistry,
-    entityFactory: EntityFactory,
+    entityConstructionFactory: EntityConstructionFactory,
 ) {
 
     private val commandHandlers = listOf(
@@ -49,7 +49,7 @@ internal class TurnService(
     )
 
     private val systems = listOf<GameSystem>(
-        UpdateEntityConstructionSystem(entityFactory),
+        UpdateEntityConstructionSystem(entityConstructionFactory),
     )
 
     fun execute(gameState: GameStateContext, commands: Collection<PlayerCommand>) {

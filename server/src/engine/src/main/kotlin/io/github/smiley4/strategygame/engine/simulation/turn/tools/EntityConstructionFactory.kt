@@ -1,9 +1,11 @@
-package io.github.smiley4.strategygame.engine.simulation.gamestate.runtime
+package io.github.smiley4.strategygame.engine.simulation.turn.tools
 
-import io.github.smiley4.strategygame.engine.simulation.gamestate.content.EntityDefinition
-import io.github.smiley4.strategygame.engine.simulation.gamestate.content.EntityDefinitionRegistry
+import io.github.smiley4.strategygame.engine.simulation.gamestate.content.entity.EntityComponentDefinition
+import io.github.smiley4.strategygame.engine.simulation.gamestate.content.entity.EntityDefinitionRegistry
+import io.github.smiley4.strategygame.engine.simulation.gamestate.runtime.Entity
+import io.github.smiley4.strategygame.engine.simulation.gamestate.runtime.EntityComponent
 
-class EntityFactory(
+class EntityConstructionFactory(
     private val definitions: EntityDefinitionRegistry,
 ) {
 
@@ -14,10 +16,9 @@ class EntityFactory(
 
         val entityComponents = entityDefinition.components.map { componentDefinition ->
             when (componentDefinition) {
-                is EntityDefinition.ComponentDefinition.Control -> TODO()
-                is EntityDefinition.ComponentDefinition.Production -> TODO()
-                is EntityDefinition.ComponentDefinition.Settlement -> EntityComponent.Settlement("todo", false)
-                is EntityDefinition.ComponentDefinition.TileImprovement -> EntityComponent.TileImprovement(null)
+                is EntityComponentDefinition.Control -> EntityComponent.Control(
+                    amount = componentDefinition.amount,
+                )
             }
         }
 

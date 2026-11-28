@@ -1,5 +1,6 @@
-package io.github.smiley4.strategygame.engine.simulation.gamestate.content
+package io.github.smiley4.strategygame.engine.simulation.gamestate.content.entity
 
+import io.github.smiley4.strategygame.engine.simulation.gamestate.content.entity.EntityDefinition.Key
 import io.github.smiley4.strategygame.engine.simulation.gamestate.domain.HexPosition
 import io.github.smiley4.strategygame.engine.simulation.gamestate.domain.distance
 import io.github.smiley4.strategygame.engine.simulation.gamestate.runtime.Entity
@@ -10,42 +11,20 @@ import io.github.smiley4.strategygame.engine.simulation.gamestate.runtime.Tile
 import io.github.smiley4.strategygame.shared.values.UserId
 import kotlin.reflect.KClass
 
-/** Immutable content data. This shape is deliberately serializable/config-friendly. */
-data class EntityDefinition(
-    val key: Key,
-    val components: List<ComponentDefinition>,
-    val construction: Construction? = null,
+data class EntityConstructionDefinition(
+    val condition: Condition,
+    val requiredTurns: Int,
 ) {
-    @JvmInline
-    value class Key(val value: String)
 
-    data class Construction(
-        val condition: Condition,
-        val work: Int,
-    ) {
-
-        fun matches(game: GameStateContext, location: HexPosition, player: UserId): Boolean {
-            val tile = game.tiles.firstOrNull { it.position == location } ?: return false
-            return condition.matches(
-                MatchContext(game = game, location = location, player = player, tile = tile)
-            )
-        }
-    }
-
-    sealed interface ComponentDefinition {
-        data class Control(val amount: Float) : ComponentDefinition
-
-        data class Settlement(
-            val defaultName: String = "Settlement",
-            val isRealmCapital: Boolean = false,
-        ) : ComponentDefinition
-
-        class TileImprovement : ComponentDefinition
-
-        data class Production(val output: Map<Tile.Resource, Float>) : ComponentDefinition
+    fun matches(game: GameStateContext, location: HexPosition, player: UserId): Boolean {
+        val tile = game.tiles.firstOrNull { it.position == location } ?: return false
+        return condition.matches(
+            MatchContext(game = game, location = location, player = player, tile = tile)
+        )
     }
 
     sealed interface Condition {
+
         data class AllOf<C : Condition>(val conditions: Collection<C>) : Condition {
             override fun matches(context: MatchContext): Boolean = conditions.all { it.matches(context) }
         }
@@ -62,6 +41,7 @@ data class EntityDefinition(
     }
 
     sealed interface LocationCondition : Condition {
+
         data class NearbyTile(
             val condition: TileCondition,
             val minDistance: Int,
@@ -91,6 +71,7 @@ data class EntityDefinition(
     }
 
     sealed interface TileCondition : Condition {
+
         data class Biome(val value: Tile.Biome) : TileCondition {
             override fun matches(context: MatchContext): Boolean = context.tile?.world?.biome == value
         }
@@ -143,6 +124,7 @@ data class EntityDefinition(
     }
 
     sealed interface EntityCondition : Condition {
+
         data object Any : EntityCondition {
             override fun matches(context: MatchContext): Boolean = context.entity != null
         }

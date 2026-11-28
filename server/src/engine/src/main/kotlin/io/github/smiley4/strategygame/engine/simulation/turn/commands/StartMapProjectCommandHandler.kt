@@ -1,6 +1,6 @@
 package io.github.smiley4.strategygame.engine.simulation.turn.commands
 
-import io.github.smiley4.strategygame.engine.simulation.gamestate.content.EntityDefinitionRegistry
+import io.github.smiley4.strategygame.engine.simulation.gamestate.content.entity.EntityDefinitionRegistry
 import io.github.smiley4.strategygame.engine.simulation.gamestate.runtime.Entity
 import io.github.smiley4.strategygame.engine.simulation.gamestate.runtime.EntityComponent
 import io.github.smiley4.strategygame.engine.simulation.gamestate.runtime.GameStateContext
@@ -39,7 +39,7 @@ internal class StartMapProjectCommandHandler(
             components = listOf(
                 EntityComponent.ConstructionProject(
                     result = entityDefinitionToConstruct.key,
-                    workRemaining = constructionDefinition.work,
+                    workRemaining = constructionDefinition.requiredTurns,
                 ),
             ),
         )
