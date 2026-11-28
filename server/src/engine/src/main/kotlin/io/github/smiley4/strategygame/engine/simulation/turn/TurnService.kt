@@ -1,13 +1,13 @@
 package io.github.smiley4.strategygame.engine.simulation.turn
 
-import io.github.smiley4.strategygame.engine.simulation.GameSettings
+import io.github.smiley4.strategygame.engine.simulation.gamestate.content.EntityDefinitionRegistry
+import io.github.smiley4.strategygame.engine.simulation.gamestate.runtime.EntityFactory
 import io.github.smiley4.strategygame.engine.simulation.gamestate.runtime.GameStateContext
 import io.github.smiley4.strategygame.engine.simulation.gamestate.runtime.PlayerCommand
 import io.github.smiley4.strategygame.engine.simulation.turn.commands.CommandHandler
 import io.github.smiley4.strategygame.engine.simulation.turn.commands.StartMapProjectCommandHandler
 import io.github.smiley4.strategygame.engine.simulation.turn.systems.GameSystem
-import io.github.smiley4.strategygame.engine.simulation.turn.systems.UpdateControlSystem
-import io.github.smiley4.strategygame.engine.simulation.turn.systems.UpdateTerritorySystem
+import io.github.smiley4.strategygame.engine.simulation.turn.systems.UpdateEntityConstructionSystem
 
 /*
 
@@ -40,16 +40,16 @@ basis
  */
 
 internal class TurnService(
-    settings: GameSettings,
+    entityDefinitions: EntityDefinitionRegistry,
+    entityFactory: EntityFactory,
 ) {
 
     private val commandHandlers = listOf(
-        StartMapProjectCommandHandler(),
+        StartMapProjectCommandHandler(entityDefinitions),
     )
 
     private val systems = listOf<GameSystem>(
-        UpdateControlSystem(),
-        UpdateTerritorySystem(settings),
+        UpdateEntityConstructionSystem(entityFactory),
     )
 
     fun execute(gameState: GameStateContext, commands: Collection<PlayerCommand>) {

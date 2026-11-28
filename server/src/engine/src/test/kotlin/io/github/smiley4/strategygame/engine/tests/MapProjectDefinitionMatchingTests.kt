@@ -1,7 +1,7 @@
 package io.github.smiley4.strategygame.engine.tests
 
-import io.github.smiley4.strategygame.engine.simulation.gamestate.content.MapProjectDefinition
-import io.github.smiley4.strategygame.engine.simulation.gamestate.content.mapProjectDefinition
+import io.github.smiley4.strategygame.engine.simulation.gamestate.content.EntityDefinitionRegistry
+import io.github.smiley4.strategygame.engine.simulation.gamestate.content.entityConstruction
 import io.github.smiley4.strategygame.engine.simulation.gamestate.domain.Color
 import io.github.smiley4.strategygame.engine.simulation.gamestate.domain.HexPosition
 import io.github.smiley4.strategygame.engine.simulation.gamestate.runtime.Entity
@@ -14,7 +14,7 @@ import io.github.smiley4.strategygame.shared.values.UserId
 import io.kotest.core.spec.style.FreeSpec
 import io.kotest.matchers.shouldBe
 
-class MapProjectDefinitionMatchingTests : FreeSpec({
+class EntityDefinitionMatchingTests : FreeSpec({
 
     "project condition matching" - {
         "evaluates the complete condition tree against game state" {
@@ -25,7 +25,7 @@ class MapProjectDefinitionMatchingTests : FreeSpec({
                 color = Color(0u.toUByte(), 0u.toUByte(), 0u.toUByte()),
                 spawnLocation = HexPosition(0, 0),
             )
-            val settlementKey = MapProjectDefinition.Key("settlement")
+            val settlementKey = EntityDefinitionRegistry.KEY_SETTLEMENT
             val game = GameStateContext(
                 id = GameId(),
                 turn = 0,
@@ -38,13 +38,16 @@ class MapProjectDefinitionMatchingTests : FreeSpec({
                     Entity(
                         id = Entity.Id(1),
                         owner = realm.id,
-                        position = HexPosition(1, 0),
-                        components = listOf(EntityComponent.Control(1f)),
+                        position = Tile.Ref(Tile.Id(101), HexPosition(1, 0)),
+                        definition = settlementKey,
+                        components = listOf(
+                            EntityComponent.Control(1f),
+                        ),
                     )
                 ),
                 routes = mutableListOf(),
             )
-            val definition = mapProjectDefinition(settlementKey) {
+            val definition = entityConstruction(work = 1) {
                 allOf {
                     thisTile { biome(Tile.Biome.GRASSLAND) }
                     nearbyTile(minDistance = 1, maxDistance = 1) {
@@ -58,8 +61,8 @@ class MapProjectDefinitionMatchingTests : FreeSpec({
                 }
             }
 
-            definition.matches(game, HexPosition(0, 0), player, mapOf(Entity.Id(1) to settlementKey)) shouldBe true
-            definition.matches(game, HexPosition(1, 0), player, mapOf(Entity.Id(1) to settlementKey)) shouldBe false
+            definition.matches(game, HexPosition(0, 0), player) shouldBe true
+            definition.matches(game, HexPosition(1, 0), player) shouldBe false
         }
     }
 })

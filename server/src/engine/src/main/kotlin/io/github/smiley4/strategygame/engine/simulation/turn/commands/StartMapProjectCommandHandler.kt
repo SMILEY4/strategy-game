@@ -1,17 +1,13 @@
 package io.github.smiley4.strategygame.engine.simulation.turn.commands
 
-import io.github.smiley4.strategygame.engine.simulation.gamestate.content.EntityDefinition
 import io.github.smiley4.strategygame.engine.simulation.gamestate.content.EntityDefinitionRegistry
-import io.github.smiley4.strategygame.engine.simulation.gamestate.content.MapProjectDefinition
-import io.github.smiley4.strategygame.engine.simulation.gamestate.content.MapProjectDefinitionRegistry
 import io.github.smiley4.strategygame.engine.simulation.gamestate.runtime.Entity
 import io.github.smiley4.strategygame.engine.simulation.gamestate.runtime.EntityComponent
 import io.github.smiley4.strategygame.engine.simulation.gamestate.runtime.GameStateContext
 import io.github.smiley4.strategygame.engine.simulation.gamestate.runtime.PlayerCommand
 
 internal class StartMapProjectCommandHandler(
-    private val mapProjectDefinitionRegistry: MapProjectDefinitionRegistry,
-    private val entityDefinitionRegistry: EntityDefinitionRegistry
+    private val entityDefinitionRegistry: EntityDefinitionRegistry,
 ) : CommandHandler<PlayerCommand.StartMapProject> {
 
     override val commandType = PlayerCommand.StartMapProject::class
@@ -24,37 +20,31 @@ internal class StartMapProjectCommandHandler(
         val realm = gameState.realms.find { it.user == command.playerId }
             ?: throw IllegalArgumentException("Could not find realm for command (${command.playerId})")
 
-        val mapProjectDefinition = mapProjectDefinitionRegistry.getOrNull(command.definition)
-            ?: throw IllegalArgumentException("Could not find definition for command (${command.definition})")
+        val entityDefinitionToConstruct = entityDefinitionRegistry.getOrNull(command.entityToConstruct)
+            ?: throw IllegalArgumentException("Could not find definition for command (${command.entityToConstruct})")
 
-        val valid = mapProjectDefinition.condition.matches(
-            MapProjectDefinition.MatchContext(
-                game = gameState,
-                location = command.position,
-                player = command.playerId,
-                entityDefinitions = emptyMap(),
-            )
-        )
+        val constructionDefinition = entityDefinitionToConstruct.construction
+            ?: throw IllegalArgumentException("Entity '${command.entityToConstruct}' cannot be constructed")
+
+        val valid = constructionDefinition.matches(gameState, command.position, command.playerId)
         if (!valid) {
             throw IllegalArgumentException("Project with command not valid")
         }
 
-        val entityDefinition = entityDefinitionRegistry.get(EntityDefinitionRegistry.KEY_MAP_PROJECT) as EntityDefinition.MapProject
-
-        val entity = Entity(
+        val constructionEntity = Entity(
             id = Entity.Id(),
-            definition = entityDefinition.key,
             owner = realm.id,
-            position = tile.position,
+            position = tile.ref(),
+            definition = EntityDefinitionRegistry.KEY_CONSTRUCTION_PROJECT,
             components = listOf(
-                EntityComponent.ConstructionProgress(
-                    turnsRemaining = entityDefinition.duration,
-                    result = mapProjectDefinition.result
-                )
+                EntityComponent.ConstructionProject(
+                    result = entityDefinitionToConstruct.key,
+                    workRemaining = constructionDefinition.work,
+                ),
             ),
         )
 
-        gameState.entities.add(entity)
+        gameState.entities.add(constructionEntity)
 
     }
 }

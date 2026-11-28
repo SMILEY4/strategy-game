@@ -1,43 +1,59 @@
 package io.github.smiley4.strategygame.engine.simulation.gamestate.runtime
 
 import io.github.smiley4.strategygame.engine.simulation.gamestate.content.EntityDefinition
-import io.github.smiley4.strategygame.engine.simulation.gamestate.domain.HexPosition
 import kotlin.random.Random
-import kotlin.reflect.jvm.javaType
-import kotlin.reflect.typeOf
 
-data class Entity(
+/** Mutable simulation entity. Its shape is defined by [definition], its state by components. */
+class Entity(
     val id: Id,
-    val definition: EntityDefinition.Key,
-    val owner: Realm.Id?,
-    val position: HexPosition,
-    val components: List<EntityComponent>,
+    val owner: Realm.Id,
+    var position: Tile.Ref,
+    var definition: EntityDefinition.Key,
+    components: Collection<EntityComponent>,
 ) {
 
     @JvmInline
     value class Id(val id: Int = Random.nextInt(from = 1, until = Int.MAX_VALUE))
 
-    inline fun <reified T : EntityComponent> hasComponent(): Boolean {
-        return components.any { it is T }
-    }
+    val components: MutableList<EntityComponent> = components.toMutableList()
 
-    inline fun <reified T : EntityComponent> getComponent(): T {
-        return getComponentOrNull()
-            ?: throw IllegalStateException("EntityComponent not found: ${typeOf<T>().javaType.typeName}")
-    }
+    inline fun <reified T : EntityComponent> hasComponent(): Boolean =
+        components.any { it is T }
 
-    inline fun <reified T : EntityComponent> getComponentOrNull(): T? {
-        return components.filterIsInstance<T>().firstOrNull()
-    }
+    inline fun <reified T : EntityComponent> getComponent(): T =
+        getComponentOrNull() ?: error("Entity '$id' has no ${T::class.simpleName} component")
+
+    inline fun <reified T : EntityComponent> getComponentOrNull(): T? =
+        components.filterIsInstance<T>().singleOrNull()
 
 }
 
 
+/** Runtime state shared by systems. Components should represent meaningful capabilities, not individual fields. */
 sealed interface EntityComponent {
 
-    class ConstructionProgress(
-        var turnsRemaining: Int,
-        val result: EntityDefinition.Key
+    data class Control(val amount: Float) : EntityComponent {
+        init {
+            require(amount >= 0f) { "Control amount must not be negative" }
+        }
+    }
+
+    data class Settlement(
+        val name: String,
+        val isRealmCapital: Boolean = false,
     ) : EntityComponent
 
+    data class TileImprovement(
+        val administeringSettlement: Entity.Id?,
+    ) : EntityComponent
+
+    data class Production(
+        val output: Map<Tile.Resource, Float>,
+    ) : EntityComponent
+
+    data class ConstructionProject(
+        val result: EntityDefinition.Key,
+        var workRemaining: Int,
+        val createdName: String? = null,
+    ) : EntityComponent
 }

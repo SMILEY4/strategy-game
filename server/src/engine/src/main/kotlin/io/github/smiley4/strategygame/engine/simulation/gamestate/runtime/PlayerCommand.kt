@@ -1,6 +1,6 @@
 package io.github.smiley4.strategygame.engine.simulation.gamestate.runtime
 
-import io.github.smiley4.strategygame.engine.simulation.gamestate.content.MapProjectDefinition
+import io.github.smiley4.strategygame.engine.simulation.gamestate.content.EntityDefinition
 import io.github.smiley4.strategygame.engine.simulation.gamestate.domain.HexPosition
 import io.github.smiley4.strategygame.shared.values.UserId
 
@@ -11,7 +11,7 @@ sealed interface PlayerCommand {
     class StartMapProject(
         override val playerId: UserId,
         val position: HexPosition,
-        val definition: MapProjectDefinition.Key
+        val entityToConstruct: EntityDefinition.Key,
     ) : PlayerCommand
 
 }

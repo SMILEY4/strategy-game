@@ -37,7 +37,6 @@ internal class PlayerStateBuilder(
             "entities" to arr[
                 game.entities
                     .filter { getVisibilityAt(game, it, povRealm.id) != Visibility.UNDISCOVERED }
-                    .filter { it.components.any { component -> component is EntityComponent.Position } }
                     .map { entity(game, it) }
             ]
             "routes" to arr[
@@ -141,20 +140,19 @@ internal class PlayerStateBuilder(
     }
 
     fun entity(game: GameStateContext, entity: Entity) = obj {
-        val position = entity.getComponent<EntityComponent.Position>()
-        val tile = game.tiles.first { it.id == position.tile.id }
+        val position = entity.position
+        val tile = game.tiles.first { it.id == position.id }
         "id" to entity.id.id
-        "owner" to entity.owner?.id
+        "owner" to entity.owner.id
         "position" to obj {
-            "q" to position.tile.position.q
-            "r" to position.tile.position.r
+            "q" to position.position.q
+            "r" to position.position.r
             "chunkQ" to tile.meta.chunk.q
             "chunkR" to tile.meta.chunk.r
         }
         "components" to arr[
             entity.components.map { component ->
                 when (component) {
-                    is EntityComponent.Position -> Unit
                     is EntityComponent.Control -> Unit
                     is EntityComponent.Settlement -> obj {
                         "type" to "settlement"
@@ -163,8 +161,17 @@ internal class PlayerStateBuilder(
                     }
                     is EntityComponent.TileImprovement -> obj {
                         "type" to "tile-improvement"
-                        "key" to component.key.value
-                        "administeringSettlement" to component.administeringSettlement.id
+                        "key" to entity.definition.value
+                        "administeringSettlement" to component.administeringSettlement?.id
+                    }
+                    is EntityComponent.Production -> obj {
+                        "type" to "production"
+                        "output" to component.output.mapKeys { (resource, _) -> resource.name }
+                    }
+                    is EntityComponent.ConstructionProject -> obj {
+                        "type" to "construction-project"
+                        "result" to component.result.value
+                        "workRemaining" to component.workRemaining
                     }
                 }
             }
@@ -196,9 +203,7 @@ internal class PlayerStateBuilder(
 
 
     private fun getVisibilityAt(gameState: GameStateContext, entity: Entity, realm: Realm.Id): Visibility {
-        val position = entity.getComponentOrNull<EntityComponent.Position>()?.tile?.position
-            ?: return Visibility.UNDISCOVERED
-        return getVisibilityAt(gameState, position, realm)
+        return getVisibilityAt(gameState, entity.position.position, realm)
     }
 
     private fun getVisibilityAt(gameState: GameStateContext, positions: HexPosition, realm: Realm.Id): Visibility {

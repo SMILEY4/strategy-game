@@ -10,7 +10,7 @@ import io.github.smiley4.strategygame.engine.routing.GameWebsocketRoute.GameConn
 import io.github.smiley4.strategygame.engine.routing.GameWebsocketRoute.ServerGameMessage
 import io.github.smiley4.strategygame.engine.routing.GameWebsocketRoute.handleMessage
 import io.github.smiley4.strategygame.engine.routing.GameWebsocketRoute.handleOpen
-import io.github.smiley4.strategygame.engine.simulation.gamestate.content.MapProjectDefinition
+import io.github.smiley4.strategygame.engine.simulation.gamestate.content.EntityDefinition
 import io.github.smiley4.strategygame.engine.simulation.gamestate.domain.HexPosition
 import io.github.smiley4.strategygame.engine.simulation.gamestate.runtime.PlayerCommand
 import io.github.smiley4.strategygame.shared.infrastructure.AuthenticatedUserId
@@ -115,7 +115,7 @@ internal sealed interface PlayerCommandDto {
                 q = this.q,
                 r = this.r,
             ),
-            definition = MapProjectDefinition.Key(this.definition)
+            entityToConstruct = EntityDefinition.Key(this.definition)
         )
     }
 
