@@ -9,9 +9,6 @@ import io.github.smiley4.strategygame.engine.simulation.turn.tools.TileWalker.Cu
 
 internal interface TileWalker {
 
-    fun walkPositions(consumer: (cursor: Cursor<HexPosition>) -> Unit)
-    fun walkTiles(tiles: List<Tile>, consumer: (cursor: Cursor<Tile>) -> Unit)
-
     companion object {
 
         internal fun proxyWalk(
@@ -78,7 +75,7 @@ internal class NeighbourTileWalker(private val center: HexPosition) : TileWalker
         )
     }
 
-    override fun walkPositions(consumer: (cursor: Cursor<HexPosition>) -> Unit) {
+    fun walkPositions(consumer: (cursor: Cursor<HexPosition>) -> Unit) {
 
         var cursor: TileWalker.CursorImpl<HexPosition>? = null
 
@@ -103,7 +100,7 @@ internal class NeighbourTileWalker(private val center: HexPosition) : TileWalker
     }
 
 
-    override fun walkTiles(tiles: List<Tile>, consumer: (cursor: Cursor<Tile>) -> Unit) {
+    fun walkTiles(tiles: List<Tile>, consumer: (cursor: Cursor<Tile>) -> Unit) {
         TileWalker.proxyWalk(tiles, consumer, this::walkPositions)
     }
 
@@ -111,7 +108,7 @@ internal class NeighbourTileWalker(private val center: HexPosition) : TileWalker
 
 internal class CircularTileWalker(private val center: HexPosition, private val radius: Int) : TileWalker {
 
-    override fun walkPositions(consumer: (cursor: Cursor<HexPosition>) -> Unit) {
+    fun walkPositions(consumer: (cursor: Cursor<HexPosition>) -> Unit) {
 
         var cursor: TileWalker.CursorImpl<HexPosition>? = null
 
@@ -138,7 +135,7 @@ internal class CircularTileWalker(private val center: HexPosition, private val r
         }
     }
 
-    override fun walkTiles(tiles: List<Tile>, consumer: (cursor: Cursor<Tile>) -> Unit) {
+    fun walkTiles(tiles: List<Tile>, consumer: (cursor: Cursor<Tile>) -> Unit) {
         TileWalker.proxyWalk(tiles, consumer, this::walkPositions)
     }
 
@@ -151,18 +148,14 @@ internal class FloodTileWalker(
     private val costFunction: (from: Tile, to: Tile) -> Float
 ) : TileWalker {
 
-    override fun walkPositions(consumer: (cursor: Cursor<HexPosition>) -> Unit) {
-        throw UnsupportedOperationException("This walker does not support purely walking on positions.")
-    }
-
-    override fun walkTiles(tiles: List<Tile>, consumer: (cursor: Cursor<Tile>) -> Unit) {
+    fun walkTiles(tiles: List<Tile>, consumer: (cursor: Cursor<Pair<Tile, Float>>) -> Unit) {
 
         val tilesByPosition = tiles.associateBy { it.position }
 
         val sourceTile = tilesByPosition[sourcePosition] ?: return
 
         val cursor = TileWalker.CursorImpl(
-            current = sourceTile,
+            current = sourceTile to sourceValue,
             stopped = false,
         )
 
@@ -176,7 +169,7 @@ internal class FloodTileWalker(
             val (current, currentAmount) = queue.removeFirst()
             if (currentAmount != visited[current.id]) continue
 
-            cursor.current = current
+            cursor.current = current to currentAmount
             consumer(cursor)
             if (cursor.isStopped()) {
                 break

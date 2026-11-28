@@ -53,8 +53,6 @@ data class Tile(
         val entity: Entity.Id,
         /** The realm the control belongs to */
         val realm: Realm.Id,
-        /** A settlement associated with the source of the control */
-        val settlement: Entity.Id?,
         /** The amount of control */
         val amount: Float,
     )

@@ -3,6 +3,7 @@ package io.github.smiley4.strategygame.engine.simulation.turn.systems
 import io.github.smiley4.strategygame.engine.simulation.gamestate.runtime.Entity
 import io.github.smiley4.strategygame.engine.simulation.gamestate.runtime.EntityComponent
 import io.github.smiley4.strategygame.engine.simulation.gamestate.runtime.GameStateContext
+import io.github.smiley4.strategygame.engine.simulation.gamestate.runtime.Tile
 import io.github.smiley4.strategygame.engine.simulation.turn.tools.FloodTileWalker
 
 internal class UpdateControlSystem : GameSystem {
@@ -21,13 +22,29 @@ internal class UpdateControlSystem : GameSystem {
 
     }
 
-    private fun update(gameState: GameStateContext, entity: Entity, control: EntityComponent.Control) {
+    private fun update(gameState: GameStateContext, entity: Entity, controlComponent: EntityComponent.Control) {
 
-        val walker = FloodTileWalker(entity.position.position, control.amount) { from, to ->
-            1f
+        val walker = FloodTileWalker(entity.position.position, controlComponent.amount) { from, to ->
+            if (!from.political.discoveredBy.contains(entity.owner)) {
+                Float.POSITIVE_INFINITY
+            }
+            when {
+                (to.world.biome == Tile.Biome.OCEAN) -> Float.POSITIVE_INFINITY
+                (to.world.elevation == Tile.Elevation.MOUNTAINS) -> 5f
+                (to.world.elevation == Tile.Elevation.HILLS) -> 2f
+                (to.world.feature == Tile.Feature.FOREST) -> 1.5f
+                else -> 1.0f
+            }
         }
 
         walker.walkTiles(gameState.tiles) { cursor ->
+            val (tile, controlAmount) = cursor.current
+            tile.political.control[entity.id] = Tile.ControlEntry(
+                realm = entity.owner,
+                entity = entity.id,
+                amount = controlAmount,
+            )
+            tile.political.discoveredBy.add(entity.owner)
         }
 
     }

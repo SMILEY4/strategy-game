@@ -51,7 +51,7 @@ fun Module.dependenciesEngine() {
 
     single { EntityDefinitionRegistry() }
     single { EntityConstructionFactory(get()) }
-    single<TurnService> { TurnService(get(), get()) }
+    single<TurnService> { TurnService(get(), get(), get()) }
     single<SimulationService> { SimulationService(get(), get(), get(), get()) }
     single<GameStateRepository> { InMemoryGameStateRepository() }
 
