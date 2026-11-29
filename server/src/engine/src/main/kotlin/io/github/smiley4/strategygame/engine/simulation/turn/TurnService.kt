@@ -1,6 +1,7 @@
 package io.github.smiley4.strategygame.engine.simulation.turn
 
 import io.github.smiley4.strategygame.engine.simulation.GameSettings
+import io.github.smiley4.strategygame.engine.simulation.turn.tools.CapabilityEvaluator
 import io.github.smiley4.strategygame.engine.simulation.gamestate.content.entity.EntityDefinitionRegistry
 import io.github.smiley4.strategygame.engine.simulation.gamestate.runtime.GameStateContext
 import io.github.smiley4.strategygame.engine.simulation.gamestate.runtime.PlayerCommand
@@ -46,10 +47,11 @@ internal class TurnService(
     settings: GameSettings,
     entityDefinitions: EntityDefinitionRegistry,
     entityConstructionFactory: EntityConstructionFactory,
+    capabilityEvaluator: CapabilityEvaluator,
 ) {
 
     private val commandHandlers = listOf(
-        StartMapProjectCommandHandler(entityDefinitions),
+        StartMapProjectCommandHandler(entityDefinitions, capabilityEvaluator),
     )
 
     private val systems = listOf<GameSystem>(

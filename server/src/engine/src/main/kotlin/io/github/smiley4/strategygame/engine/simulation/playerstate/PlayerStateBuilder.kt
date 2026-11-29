@@ -4,6 +4,7 @@ import com.lectra.koson.ObjectType
 import com.lectra.koson.arr
 import com.lectra.koson.obj
 import io.github.smiley4.strategygame.engine.simulation.GameSettings
+import io.github.smiley4.strategygame.engine.simulation.turn.tools.CapabilityEvaluator
 import io.github.smiley4.strategygame.engine.simulation.gamestate.domain.HexPosition
 import io.github.smiley4.strategygame.engine.simulation.gamestate.runtime.Entity
 import io.github.smiley4.strategygame.engine.simulation.gamestate.runtime.EntityComponent
@@ -18,6 +19,7 @@ import io.github.smiley4.strategygame.shared.values.UserId
  */
 internal class PlayerStateBuilder(
     private val settings: GameSettings,
+    private val capabilityEvaluator: CapabilityEvaluator,
 ) {
 
     fun build(game: GameStateContext, player: UserId): ObjectType {
@@ -108,7 +110,7 @@ internal class PlayerStateBuilder(
                         obj {
                             "realm" to control.realm.id
                             "entity" to control.entity.id
-                            "settlement" to control.settlement?.id
+                            "settlement" to null
                             "amount" to control.amount
                         }
                     }
@@ -160,6 +162,14 @@ internal class PlayerStateBuilder(
                         "result" to component.result.value
                         "workRemaining" to component.workRemaining
                     }
+                }
+            }
+        ]
+        "capabilities" to arr[
+            capabilityEvaluator.evaluate(game, entity).map { (key, tier) ->
+                obj {
+                    "key" to key.value
+                    "tier" to tier
                 }
             }
         ]

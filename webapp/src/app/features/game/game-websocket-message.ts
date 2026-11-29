@@ -85,20 +85,21 @@ interface GameState extends GameWebsocketServerMessageBase {
                 seed: number,
             },
         })[],
-        entities: ({
-            id: number,
-            owner: number | null,
+            entities: ({
+                id: number,
+                owner: number | null,
             position: {
                 q: number,
                 r: number,
                 chunkQ: number,
                 chunkR: number,
             },
-            components: (
+                components: (
                 | { type: "settlement", name: string, isRealmCapital: boolean }
                 | { type: "tile-improvement", key: string, administeringSettlement: number }
-                )[]
-        })[],
+                )[],
+                capabilities: ({ key: string, tier: number })[]
+            })[],
         routes: ({
             id: number,
             from: number,

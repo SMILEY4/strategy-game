@@ -10,10 +10,12 @@ annotation class EntityDefinitionDsl
 
 fun entityConstruction(
     requiredTurns: Int,
+    requiredCapabilities: List<EntityConstructionDefinition.CapabilityRequirement> = emptyList(),
     block: ConditionScope.() -> EntityConstructionDefinition.Condition,
 ): EntityConstructionDefinition {
     return EntityConstructionDefinition(
         requiredTurns = requiredTurns,
+        requiredCapabilities = requiredCapabilities,
         condition = ConditionScope().block()
     )
 }
