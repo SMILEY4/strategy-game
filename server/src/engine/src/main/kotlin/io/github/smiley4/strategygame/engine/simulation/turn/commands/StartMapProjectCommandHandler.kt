@@ -1,7 +1,6 @@
 package io.github.smiley4.strategygame.engine.simulation.turn.commands
 
 import io.github.smiley4.strategygame.engine.simulation.gamestate.content.entity.EntityDefinitionRegistry
-import io.github.smiley4.strategygame.engine.simulation.turn.tools.CapabilityEvaluator
 import io.github.smiley4.strategygame.engine.simulation.gamestate.runtime.Entity
 import io.github.smiley4.strategygame.engine.simulation.gamestate.runtime.EntityComponent
 import io.github.smiley4.strategygame.engine.simulation.gamestate.runtime.GameStateContext
@@ -9,7 +8,6 @@ import io.github.smiley4.strategygame.engine.simulation.gamestate.runtime.Player
 
 internal class StartMapProjectCommandHandler(
     private val entityDefinitionRegistry: EntityDefinitionRegistry,
-    private val capabilityEvaluator: CapabilityEvaluator,
 ) : CommandHandler<PlayerCommand.StartMapProject> {
 
     override val commandType = PlayerCommand.StartMapProject::class
@@ -28,12 +26,7 @@ internal class StartMapProjectCommandHandler(
         val constructionDefinition = entityDefinitionToConstruct.construction
             ?: throw IllegalArgumentException("Entity '${command.entityToConstruct}' cannot be constructed")
 
-        val valid = constructionDefinition.matches(
-            game = gameState,
-            location = command.position,
-            player = command.playerId,
-            capabilityEvaluator = capabilityEvaluator,
-        )
+        val valid = constructionDefinition.matches(gameState, command.position, command.playerId)
         if (!valid) {
             throw IllegalArgumentException("Project with command not valid")
         }

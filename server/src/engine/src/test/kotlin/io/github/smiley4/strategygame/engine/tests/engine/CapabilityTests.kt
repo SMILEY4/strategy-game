@@ -2,14 +2,11 @@ package io.github.smiley4.strategygame.engine.tests.engine
 
 import io.github.smiley4.strategygame.engine.simulation.gamestate.content.capability.CapabilityRegistry
 import io.github.smiley4.strategygame.engine.simulation.gamestate.content.entity.EntityDefinitionRegistry
-import io.github.smiley4.strategygame.engine.simulation.gamestate.runtime.PlayerCommand
 import io.github.smiley4.strategygame.engine.simulation.gamestate.domain.HexPosition
+import io.github.smiley4.strategygame.engine.simulation.gamestate.runtime.Tile
 import io.github.smiley4.strategygame.engine.testing.assertions.shouldHaveCapability
-import io.github.smiley4.strategygame.engine.testing.assertions.shouldHaveEntityAt
 import io.github.smiley4.strategygame.engine.testing.scenario
-import io.kotest.assertions.throwables.shouldThrow
 import io.kotest.core.spec.style.FreeSpec
-import io.kotest.matchers.collections.shouldHaveSize
 
 class CapabilityTests : FreeSpec({
 
@@ -55,13 +52,18 @@ class CapabilityTests : FreeSpec({
                 player("player")
                 realm("home", player = "player")
                 tile("source") { owner = "home" }
-                tile("target") { owner = "home"; position = HexPosition(1, 0) }
+                tile("target") {
+                    owner = "home"
+                    biome = Tile.Biome.OCEAN
+                    position = HexPosition(1, 0)
+                }
                 entity("source") {
                     definition = EntityDefinitionRegistry.KEY_SETTLEMENT
                     owner = "home"
                     position = "source"
                 }
                 entity("target") {
+                    definition = EntityDefinitionRegistry.KEY_FARMSTEAD
                     owner = "home"
                     position = "target"
                 }
@@ -76,55 +78,20 @@ class CapabilityTests : FreeSpec({
         }
     }
 
-    "capability construction requirements" - {
+    "entity capability relevance" - {
 
-        "should allow a farmstead when the player has agriculture" {
-            scenario {
-                player("player")
-                realm("home", player = "player")
-                tile("settlement-site") { owner = "home" }
-                tile("farm-site") { owner = "home"; position = HexPosition(2, 0) }
-                entity("settlement") {
-                    definition = EntityDefinitionRegistry.KEY_SETTLEMENT
-                    owner = "home"
-                    position = "settlement-site"
-                }
-            }.use { scenario ->
-                scenario.runTurn(
-                    listOf(
-                        PlayerCommand.StartMapProject(
-                            playerId = scenario.player("player"),
-                            position = scenario.tile("farm-site").position,
-                            entityToConstruct = EntityDefinitionRegistry.KEY_FARMSTEAD,
-                        ),
-                    ),
-                )
-
-                scenario.state.entities shouldHaveSize 2
-                scenario.shouldHaveEntityAt(
-                    "farm-site",
-                    EntityDefinitionRegistry.KEY_CONSTRUCTION_PROJECT,
-                )
-            }
-        }
-
-        "should reject a farmstead when the player has no agriculture" {
+        "should evaluate a farmstead's relevant capability independently" {
             scenario {
                 player("player")
                 realm("home", player = "player")
                 tile("farm-site") { owner = "home" }
-            }.use { scenario ->
-                shouldThrow<IllegalArgumentException> {
-                    scenario.runTurn(
-                        listOf(
-                            PlayerCommand.StartMapProject(
-                                playerId = scenario.player("player"),
-                                position = scenario.tile("farm-site").position,
-                                entityToConstruct = EntityDefinitionRegistry.KEY_FARMSTEAD,
-                            ),
-                        ),
-                    )
+                entity("farmstead") {
+                    definition = EntityDefinitionRegistry.KEY_FARMSTEAD
+                    owner = "home"
+                    position = "farm-site"
                 }
+            }.use { scenario ->
+                scenario.shouldHaveCapability("farmstead", CapabilityRegistry.AGRICULTURE, 1)
             }
         }
     }

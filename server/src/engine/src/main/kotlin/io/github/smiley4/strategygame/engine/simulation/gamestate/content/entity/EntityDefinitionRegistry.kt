@@ -1,6 +1,5 @@
 package io.github.smiley4.strategygame.engine.simulation.gamestate.content.entity
 
-import io.github.smiley4.strategygame.engine.simulation.gamestate.content.capability.CapabilityGrant
 import io.github.smiley4.strategygame.engine.simulation.gamestate.content.capability.CapabilityRegistry
 import io.github.smiley4.strategygame.engine.simulation.gamestate.runtime.Tile
 
@@ -21,9 +20,7 @@ class EntityDefinitionRegistry {
             components = listOf(
                 EntityComponentDefinition.Control(1f),
             ),
-            capabilities = listOf(
-                CapabilityGrant(CapabilityRegistry.AGRICULTURE, 2),
-            ),
+            capabilities = setOf(CapabilityRegistry.AGRICULTURE),
             construction = entityConstruction(requiredTurns = 3) {
                 allOf {
                     thisTile { biome(Tile.Biome.GRASSLAND) }
@@ -45,9 +42,6 @@ class EntityDefinitionRegistry {
         ),
         EntityDefinition(
             key = KEY_CASTLE,
-            components = listOf(
-                EntityComponentDefinition.Control(1.5f),
-            ),
             construction = entityConstruction(requiredTurns = 4) {
                 allOf {
                     thisTile { biome(Tile.Biome.GRASSLAND) }
@@ -64,8 +58,6 @@ class EntityDefinitionRegistry {
         ),
         EntityDefinition(
             key = KEY_MINE,
-            components = listOf(
-            ),
             construction = entityConstruction(requiredTurns = 2) {
                 allOf {
                     thisTile { hasResource(Tile.Resource.METAL) }
@@ -82,8 +74,6 @@ class EntityDefinitionRegistry {
         ),
         EntityDefinition(
             key = KEY_QUARRY,
-            components = listOf(
-            ),
             construction = entityConstruction(requiredTurns = 2) {
                 allOf {
                     thisTile { hasResource(Tile.Resource.STONE) }
@@ -100,14 +90,8 @@ class EntityDefinitionRegistry {
         ),
         EntityDefinition(
             key = KEY_FARMSTEAD,
-            components = listOf(
-            ),
-            construction = entityConstruction(
-                requiredTurns = 2,
-                requiredCapabilities = listOf(
-                    EntityConstructionDefinition.CapabilityRequirement(CapabilityRegistry.AGRICULTURE, 1),
-                ),
-            ) {
+            capabilities = setOf(CapabilityRegistry.AGRICULTURE),
+            construction = entityConstruction(requiredTurns = 2) {
                 allOf {
                     thisTile { biome(Tile.Biome.GRASSLAND) }
                     not { nearbyEntity(minDistance = 0, maxDistance = 1) { any() } }

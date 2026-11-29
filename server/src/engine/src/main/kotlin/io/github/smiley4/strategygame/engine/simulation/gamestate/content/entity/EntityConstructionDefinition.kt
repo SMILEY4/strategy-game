@@ -3,8 +3,6 @@ package io.github.smiley4.strategygame.engine.simulation.gamestate.content.entit
 import io.github.smiley4.strategygame.engine.simulation.gamestate.content.entity.EntityDefinition.Key
 import io.github.smiley4.strategygame.engine.simulation.gamestate.domain.HexPosition
 import io.github.smiley4.strategygame.engine.simulation.gamestate.domain.distance
-import io.github.smiley4.strategygame.engine.simulation.turn.tools.CapabilityEvaluator
-import io.github.smiley4.strategygame.engine.simulation.gamestate.content.capability.CapabilityKey
 import io.github.smiley4.strategygame.engine.simulation.gamestate.runtime.Entity
 import io.github.smiley4.strategygame.engine.simulation.gamestate.runtime.EntityComponent
 import io.github.smiley4.strategygame.engine.simulation.gamestate.runtime.GameStateContext
@@ -16,26 +14,12 @@ import kotlin.reflect.KClass
 data class EntityConstructionDefinition(
     val condition: Condition,
     val requiredTurns: Int,
-    val requiredCapabilities: List<CapabilityRequirement> = emptyList(),
 ) {
 
-    fun matches(
-        game: GameStateContext,
-        location: HexPosition,
-        player: UserId,
-        capabilityEvaluator: CapabilityEvaluator,
-    ): Boolean {
+    fun matches(game: GameStateContext, location: HexPosition, player: UserId): Boolean {
         val tile = game.tiles.firstOrNull { it.position == location } ?: return false
         val context = MatchContext(game = game, location = location, player = player, tile = tile)
-        return condition.matches(context) && requiredCapabilities.all {
-            capabilityEvaluator.hasForPlayer(game, player, it.key, it.minimumTier)
-        }
-    }
-
-    data class CapabilityRequirement(val key: CapabilityKey, val minimumTier: Int) {
-        init {
-            require(minimumTier > 0) { "Capability requirement '$key' must have a positive tier" }
-        }
+        return condition.matches(context)
     }
 
     sealed interface Condition {

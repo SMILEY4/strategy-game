@@ -4,13 +4,7 @@ export interface Entity {
     id: number,
     owner: number | null,
     position: ExtendedHexPosition,
-    components: EntityComponent[],
-    capabilities: Capability[],
-}
-
-export interface Capability {
-    key: string,
-    tier: number,
+    components: EntityComponent[]
 }
 
 export type EntityComponent =
