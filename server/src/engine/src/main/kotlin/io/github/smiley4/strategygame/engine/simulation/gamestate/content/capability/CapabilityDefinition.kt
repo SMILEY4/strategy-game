@@ -130,6 +130,7 @@ data class CapabilityDefinition(
     data class MatchContext(
         val game: GameStateContext,
         val entity: Entity,
+        val entityCapabilities: Map<Key, Int>,
         val tile: Tile? = null,
         val entityMatch: Entity? = null,
     ) {

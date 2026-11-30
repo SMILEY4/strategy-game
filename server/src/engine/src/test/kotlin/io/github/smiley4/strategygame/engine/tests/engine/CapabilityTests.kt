@@ -1,6 +1,6 @@
 package io.github.smiley4.strategygame.engine.tests.engine
 
-import io.github.smiley4.strategygame.engine.simulation.gamestate.content.capability.CapabilityRegistry
+import io.github.smiley4.strategygame.engine.simulation.gamestate.content.capability.CapabilityDefinitionRegistry
 import io.github.smiley4.strategygame.engine.simulation.gamestate.content.entity.EntityDefinitionRegistry
 import io.github.smiley4.strategygame.engine.simulation.gamestate.domain.HexPosition
 import io.github.smiley4.strategygame.engine.simulation.gamestate.runtime.Tile
@@ -25,7 +25,7 @@ class CapabilityTests : FreeSpec({
                     position = "grassland"
                 }
             }.use { scenario ->
-                scenario.shouldHaveCapability("settlement", CapabilityRegistry.AGRICULTURE, 2)
+                scenario.shouldHaveCapability("settlement", CapabilityDefinitionRegistry.AGRICULTURE, 2)
             }
         }
 
@@ -43,7 +43,7 @@ class CapabilityTests : FreeSpec({
                     position = "ocean"
                 }
             }.use { scenario ->
-                scenario.shouldHaveCapability("settlement", CapabilityRegistry.AGRICULTURE, 0)
+                scenario.shouldHaveCapability("settlement", CapabilityDefinitionRegistry.AGRICULTURE, 0)
             }
         }
 
@@ -72,8 +72,8 @@ class CapabilityTests : FreeSpec({
                     to = "target"
                 }
             }.use { scenario ->
-                scenario.shouldHaveCapability("source", CapabilityRegistry.AGRICULTURE, 2)
-                scenario.shouldHaveCapability("target", CapabilityRegistry.AGRICULTURE, 1)
+                scenario.shouldHaveCapability("source", CapabilityDefinitionRegistry.AGRICULTURE, 2)
+                scenario.shouldHaveCapability("target", CapabilityDefinitionRegistry.AGRICULTURE, 1)
             }
         }
     }
@@ -91,7 +91,7 @@ class CapabilityTests : FreeSpec({
                     position = "farm-site"
                 }
             }.use { scenario ->
-                scenario.shouldHaveCapability("farmstead", CapabilityRegistry.AGRICULTURE, 1)
+                scenario.shouldHaveCapability("farmstead", CapabilityDefinitionRegistry.AGRICULTURE, 1)
             }
         }
     }

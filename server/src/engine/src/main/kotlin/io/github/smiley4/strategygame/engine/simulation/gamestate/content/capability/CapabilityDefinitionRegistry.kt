@@ -3,7 +3,7 @@ package io.github.smiley4.strategygame.engine.simulation.gamestate.content.capab
 import io.github.smiley4.strategygame.engine.simulation.gamestate.content.entity.EntityDefinitionRegistry
 import io.github.smiley4.strategygame.engine.simulation.gamestate.runtime.Tile
 
-class CapabilityRegistry {
+class CapabilityDefinitionRegistry {
 
     companion object {
         val AGRICULTURE = CapabilityDefinition.Key("agriculture")

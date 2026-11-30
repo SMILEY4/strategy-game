@@ -18,7 +18,7 @@ import io.github.smiley4.strategygame.engine.simulation.GameSettings
 import io.github.smiley4.strategygame.engine.simulation.GameStateRepository
 import io.github.smiley4.strategygame.engine.simulation.SimulationService
 import io.github.smiley4.strategygame.engine.simulation.turn.tools.CapabilityEvaluator
-import io.github.smiley4.strategygame.engine.simulation.gamestate.content.capability.CapabilityRegistry
+import io.github.smiley4.strategygame.engine.simulation.gamestate.content.capability.CapabilityDefinitionRegistry
 import io.github.smiley4.strategygame.engine.simulation.generation.NameGenerator
 import io.github.smiley4.strategygame.engine.simulation.generation.WorldGenerator
 import io.github.smiley4.strategygame.engine.simulation.infrastructure.InMemoryGameStateRepository
@@ -52,7 +52,7 @@ fun Module.dependenciesEngine() {
 
 
     single { EntityDefinitionRegistry() }
-    single { CapabilityRegistry() }
+    single { CapabilityDefinitionRegistry() }
     single { CapabilityEvaluator(get(), get()) }
     single { EntityConstructionFactory(get()) }
     single<TurnService> { TurnService(get(), get(), get()) }

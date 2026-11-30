@@ -1,12 +1,14 @@
 package io.github.smiley4.strategygame.engine.simulation.turn
 
 import io.github.smiley4.strategygame.engine.simulation.GameSettings
+import io.github.smiley4.strategygame.engine.simulation.gamestate.content.capability.CapabilityDefinitionRegistry
 import io.github.smiley4.strategygame.engine.simulation.gamestate.content.entity.EntityDefinitionRegistry
 import io.github.smiley4.strategygame.engine.simulation.gamestate.runtime.GameStateContext
 import io.github.smiley4.strategygame.engine.simulation.gamestate.runtime.PlayerCommand
 import io.github.smiley4.strategygame.engine.simulation.turn.commands.CommandHandler
 import io.github.smiley4.strategygame.engine.simulation.turn.commands.StartMapProjectCommandHandler
 import io.github.smiley4.strategygame.engine.simulation.turn.systems.GameSystem
+import io.github.smiley4.strategygame.engine.simulation.turn.systems.UpdateCapabilitiesSystem
 import io.github.smiley4.strategygame.engine.simulation.turn.systems.UpdateControlSystem
 import io.github.smiley4.strategygame.engine.simulation.turn.systems.UpdateEntityConstructionSystem
 import io.github.smiley4.strategygame.engine.simulation.turn.systems.UpdateTerritorySystem
@@ -45,6 +47,7 @@ basis
 internal class TurnService(
     settings: GameSettings,
     entityDefinitions: EntityDefinitionRegistry,
+    capabilityDefinitions: CapabilityDefinitionRegistry,
     entityConstructionFactory: EntityConstructionFactory,
 ) {
 
@@ -56,6 +59,7 @@ internal class TurnService(
         UpdateEntityConstructionSystem(entityConstructionFactory),
         UpdateControlSystem(),
         UpdateTerritorySystem(settings),
+        UpdateCapabilitiesSystem(entityDefinitions, capabilityDefinitions)
     )
 
     fun execute(gameState: GameStateContext, commands: Collection<PlayerCommand>) {

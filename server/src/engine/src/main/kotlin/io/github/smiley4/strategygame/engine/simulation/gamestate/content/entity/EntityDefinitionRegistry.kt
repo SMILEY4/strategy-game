@@ -1,6 +1,6 @@
 package io.github.smiley4.strategygame.engine.simulation.gamestate.content.entity
 
-import io.github.smiley4.strategygame.engine.simulation.gamestate.content.capability.CapabilityRegistry
+import io.github.smiley4.strategygame.engine.simulation.gamestate.content.capability.CapabilityDefinitionRegistry
 import io.github.smiley4.strategygame.engine.simulation.gamestate.runtime.Tile
 
 class EntityDefinitionRegistry {
@@ -20,7 +20,7 @@ class EntityDefinitionRegistry {
             components = listOf(
                 EntityComponentDefinition.Control(1f),
             ),
-            capabilities = setOf(CapabilityRegistry.AGRICULTURE),
+            capabilities = setOf(CapabilityDefinitionRegistry.AGRICULTURE),
             construction = entityConstruction(requiredTurns = 3) {
                 allOf {
                     thisTile { biome(Tile.Biome.GRASSLAND) }
@@ -90,7 +90,7 @@ class EntityDefinitionRegistry {
         ),
         EntityDefinition(
             key = KEY_FARMSTEAD,
-            capabilities = setOf(CapabilityRegistry.AGRICULTURE),
+            capabilities = setOf(CapabilityDefinitionRegistry.AGRICULTURE),
             construction = entityConstruction(requiredTurns = 2) {
                 allOf {
                     thisTile { biome(Tile.Biome.GRASSLAND) }
