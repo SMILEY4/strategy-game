@@ -87,17 +87,14 @@ internal class PlayerStateBuilder(
         }
         "world" to hidden(visibility != Visibility.UNDISCOVERED) {
             obj {
-                "biome" to tile.world.biome.name
+                "terrain" to tile.world.terrain.name
                 "elevation" to tile.world.elevation
-                "feature" to tile.world.feature
+                "fertility" to tile.world.fertility
                 "resources" to arr[
                     tile.world.resources.map { resource ->
                         obj {
                             "type" to resource.type
-                            "amount" to resource.amount
-                            "maxAmount" to resource.maxAmount
-                            "changeRate" to resource.changeRate
-                            "removeOnDeplete" to resource.removeOnDeplete
+                            "quality" to resource.quality
                         }
                     }
                 ]

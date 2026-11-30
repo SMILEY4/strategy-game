@@ -78,7 +78,7 @@ internal class SpawnGenerationPass(
                 countOutOfBounds++
             } else {
                 countTotal++
-                if (tile.world.biome != Tile.Biome.OCEAN) {
+                if (tile.world.terrain != Tile.Terrain.OCEAN) {
                     countLand++
                 }
 

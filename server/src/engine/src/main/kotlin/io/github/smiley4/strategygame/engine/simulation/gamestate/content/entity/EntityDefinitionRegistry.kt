@@ -23,7 +23,7 @@ class EntityDefinitionRegistry {
             capabilities = setOf(CapabilityDefinitionRegistry.AGRICULTURE),
             construction = entityConstruction(requiredTurns = 3) {
                 allOf {
-                    thisTile { biome(Tile.Biome.GRASSLAND) }
+                    thisTile { terrain(Tile.Terrain.GRASSLAND) }
                     anyOf {
                         thisTile { elevation(Tile.Elevation.FLAT) }
                         thisTile { elevation(Tile.Elevation.HILLS) }
@@ -44,7 +44,7 @@ class EntityDefinitionRegistry {
             key = KEY_CASTLE,
             construction = entityConstruction(requiredTurns = 4) {
                 allOf {
-                    thisTile { biome(Tile.Biome.GRASSLAND) }
+                    thisTile { terrain(Tile.Terrain.GRASSLAND) }
                     not { nearbyEntity(minDistance = 0, maxDistance = 1) { any() } }
                     anyOf {
                         allOf {
@@ -93,7 +93,7 @@ class EntityDefinitionRegistry {
             capabilities = setOf(CapabilityDefinitionRegistry.AGRICULTURE),
             construction = entityConstruction(requiredTurns = 2) {
                 allOf {
-                    thisTile { biome(Tile.Biome.GRASSLAND) }
+                    thisTile { terrain(Tile.Terrain.GRASSLAND) }
                     not { nearbyEntity(minDistance = 0, maxDistance = 1) { any() } }
                     anyOf {
                         allOf {

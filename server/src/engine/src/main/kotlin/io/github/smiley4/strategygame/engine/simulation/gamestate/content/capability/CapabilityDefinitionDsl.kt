@@ -85,11 +85,10 @@ class CapabilityConditionScope internal constructor(
 
 @CapabilityDefinitionDsl
 class CapabilityTileConditionScope internal constructor() {
-    fun biome(value: Tile.Biome) = CapabilityDefinition.TileCondition.Biome(value)
+    fun terrain(value: Tile.Terrain) = CapabilityDefinition.TileCondition.Terrain(value)
     fun elevation(value: Tile.Elevation) = CapabilityDefinition.TileCondition.Elevation(value)
-    fun feature(value: Tile.Feature) = CapabilityDefinition.TileCondition.Feature(value)
-    fun hasResource(type: Tile.Resource, minimumAmount: Float = 0f) =
-        CapabilityDefinition.TileCondition.HasResource(type, minimumAmount)
+    fun hasResource(type: Tile.Resource, minimumQuality: Float = 0f) =
+        CapabilityDefinition.TileCondition.HasResource(type, minimumQuality)
     fun neutral() = CapabilityDefinition.TileCondition.OwnerIs(CapabilityDefinition.RealmSelector.Neutral)
     fun ownedByEntity() =
         CapabilityDefinition.TileCondition.OwnerIs(CapabilityDefinition.RealmSelector.CurrentEntity)

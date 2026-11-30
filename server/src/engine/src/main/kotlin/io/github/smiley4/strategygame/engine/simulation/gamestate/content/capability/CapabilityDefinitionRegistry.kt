@@ -12,11 +12,11 @@ class CapabilityDefinitionRegistry {
     private val definitions = listOf(
         capabilityDefinition(AGRICULTURE) {
             tier(1) {
-                thisTile { biome(Tile.Biome.GRASSLAND) }
+                thisTile { terrain(Tile.Terrain.GRASSLAND) }
             }
             tier(2) {
                 allOf {
-                    thisTile { biome(Tile.Biome.GRASSLAND) }
+                    thisTile { terrain(Tile.Terrain.GRASSLAND) }
                     thisEntity { fromDefinition(EntityDefinitionRegistry.KEY_SETTLEMENT) }
                 }
             }

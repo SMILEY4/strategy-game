@@ -26,14 +26,14 @@ data class Tile(
     fun ref() = Ref(id = this.id, position = this.position)
 
     data class WorldData(
-        /** The elevation level */
+        /** The broad terrain type of this tile. */
+        val terrain: Terrain,
+        /** The elevation level. */
         val elevation: Elevation,
-        /** The rough biome  */
-        val biome: Biome,
-        /** An additional (surface) feature on this tile */
-        val feature: Feature?,
+        /** The agricultural fertility of this tile, in the range 0 to 1. */
+        val fertility: Float,
         /** List of resources present on the tile */
-        val resources: List<ResourceDeposit>,
+        val resources: List<ResourcePresence>,
     )
 
 
@@ -68,24 +68,17 @@ data class Tile(
         FLAT, HILLS, MOUNTAINS
     }
 
-    enum class Biome {
-        OCEAN, GRASSLAND
+    enum class Terrain {
+        OCEAN, GRASSLAND, FOREST, MARSH, DESERT
     }
 
-    enum class Feature {
-        FOREST
-    }
-
-    data class ResourceDeposit(
+    data class ResourcePresence(
         val type: Resource,
-        val amount: Float,
-        val maxAmount: Float,
-        val changeRate: Float,
-        val removeOnDeplete: Boolean,
+        val quality: Float,
     )
 
     enum class Resource {
-        STONE, WOOD, METAL, FISH
+        STONE, TIMBER, METAL
     }
 
     data class Metadata(

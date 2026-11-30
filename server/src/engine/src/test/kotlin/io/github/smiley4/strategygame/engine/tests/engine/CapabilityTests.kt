@@ -35,7 +35,7 @@ class CapabilityTests : FreeSpec({
                 realm("home", player = "player")
                 tile("ocean") {
                     owner = "home"
-                    biome = io.github.smiley4.strategygame.engine.simulation.gamestate.runtime.Tile.Biome.OCEAN
+                    terrain = io.github.smiley4.strategygame.engine.simulation.gamestate.runtime.Tile.Terrain.OCEAN
                 }
                 entity("settlement") {
                     definition = EntityDefinitionRegistry.KEY_SETTLEMENT
@@ -54,7 +54,7 @@ class CapabilityTests : FreeSpec({
                 tile("source") { owner = "home" }
                 tile("target") {
                     owner = "home"
-                    biome = Tile.Biome.OCEAN
+                    terrain = Tile.Terrain.OCEAN
                     position = HexPosition(1, 0)
                 }
                 entity("source") {

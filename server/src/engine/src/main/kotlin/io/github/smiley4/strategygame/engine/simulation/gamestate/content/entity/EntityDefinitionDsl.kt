@@ -70,17 +70,14 @@ class ConditionScope internal constructor(
 @EntityDefinitionDsl
 class TileConditionScope internal constructor() {
 
-    fun biome(value: Tile.Biome): EntityConstructionDefinition.TileCondition =
-        EntityConstructionDefinition.TileCondition.Biome(value)
+    fun terrain(value: Tile.Terrain): EntityConstructionDefinition.TileCondition =
+        EntityConstructionDefinition.TileCondition.Terrain(value)
 
     fun elevation(value: Tile.Elevation): EntityConstructionDefinition.TileCondition =
         EntityConstructionDefinition.TileCondition.Elevation(value)
 
-    fun feature(value: Tile.Feature): EntityConstructionDefinition.TileCondition =
-        EntityConstructionDefinition.TileCondition.Feature(value)
-
-    fun hasResource(type: Tile.Resource, minimumAmount: Float = 0f): EntityConstructionDefinition.TileCondition =
-        EntityConstructionDefinition.TileCondition.HasResource(type, minimumAmount)
+    fun hasResource(type: Tile.Resource, minimumQuality: Float = 0f): EntityConstructionDefinition.TileCondition =
+        EntityConstructionDefinition.TileCondition.HasResource(type, minimumQuality)
 
     fun ownerIs(realm: EntityConstructionDefinition.RealmSelector): EntityConstructionDefinition.TileCondition =
         EntityConstructionDefinition.TileCondition.OwnerIs(realm)

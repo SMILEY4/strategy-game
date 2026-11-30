@@ -74,21 +74,17 @@ data class CapabilityDefinition(
 
     sealed interface TileCondition : Condition {
 
-        data class Biome(val value: Tile.Biome) : TileCondition {
-            override fun matches(context: MatchContext): Boolean = context.tile?.world?.biome == value
+        data class Terrain(val value: Tile.Terrain) : TileCondition {
+            override fun matches(context: MatchContext): Boolean = context.tile?.world?.terrain == value
         }
 
         data class Elevation(val value: Tile.Elevation) : TileCondition {
             override fun matches(context: MatchContext): Boolean = context.tile?.world?.elevation == value
         }
 
-        data class Feature(val value: Tile.Feature) : TileCondition {
-            override fun matches(context: MatchContext): Boolean = context.tile?.world?.feature == value
-        }
-
-        data class HasResource(val type: Tile.Resource, val minimumAmount: Float = 0f) : TileCondition {
+        data class HasResource(val type: Tile.Resource, val minimumQuality: Float = 0f) : TileCondition {
             override fun matches(context: MatchContext): Boolean = context.tile?.world?.resources?.any {
-                it.type == type && it.amount >= minimumAmount && it.amount > 0f
+                it.type == type && it.quality >= minimumQuality
             } ?: false
         }
 

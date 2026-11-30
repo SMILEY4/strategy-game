@@ -43,23 +43,29 @@ internal class TerrainGenerationPass(private val settings: GameSettings) : Gener
 
         val tiles = tilePositions.mapIndexed { index, (tilePositions, chunkPosition) ->
             val height = noise.GetNoise(tilePositions.q.toFloat(), tilePositions.r.toFloat())
+            val terrain = if (height < 0) {
+                Tile.Terrain.OCEAN
+            } else {
+                listOf(
+                    Tile.Terrain.GRASSLAND,
+                    Tile.Terrain.FOREST,
+                    Tile.Terrain.MARSH,
+                    Tile.Terrain.DESERT,
+                ).random(random)
+            }
+            val elevation = if (terrain == Tile.Terrain.OCEAN) {
+                Tile.Elevation.FLAT
+            } else {
+                Tile.Elevation.entries.random(random)
+            }
             Tile(
                 id = Tile.Id(index + 1),
                 position = tilePositions,
                 world = Tile.WorldData(
-                    biome = if (height < 0) Tile.Biome.OCEAN
-                    else Tile.Biome.entries.filter { b -> b != Tile.Biome.OCEAN }[random.nextInt(Tile.Biome.entries.size - 1)],
-                    elevation = Tile.Elevation.entries[random.nextInt(Tile.Elevation.entries.size)],
-                    feature = (Tile.Feature.entries + listOf(null))[random.nextInt(Tile.Feature.entries.size + 1)],
-                    resources = (1..random.nextInt(1..3)).map {
-                        Tile.ResourceDeposit(
-                            type = Tile.Resource.entries[random.nextInt(Tile.Resource.entries.size)],
-                            amount = 100f,
-                            maxAmount = 100f,
-                            changeRate = 1f,
-                            removeOnDeplete = false
-                        )
-                    },
+                    terrain = terrain,
+                    elevation = elevation,
+                    fertility = fertility(terrain, random),
+                    resources = resources(terrain, elevation, random),
                 ),
                 political = Tile.PoliticalData(
                     discoveredBy = mutableSetOf(),
@@ -75,6 +81,39 @@ internal class TerrainGenerationPass(private val settings: GameSettings) : Gener
         }
 
         return tiles
+    }
+
+    private fun fertility(terrain: Tile.Terrain, random: Random): Float {
+        val range = when (terrain) {
+            Tile.Terrain.OCEAN -> 0f..0f
+            Tile.Terrain.GRASSLAND -> 0.6f..1f
+            Tile.Terrain.FOREST -> 0.3f..0.8f
+            Tile.Terrain.MARSH -> 0.2f..0.7f
+            Tile.Terrain.DESERT -> 0f..0.2f
+        }
+        return range.start + random.nextFloat() * (range.endInclusive - range.start)
+    }
+
+    private fun resources(
+        terrain: Tile.Terrain,
+        elevation: Tile.Elevation,
+        random: Random,
+    ): List<Tile.ResourcePresence> {
+        val resources = mutableListOf<Tile.ResourcePresence>()
+
+        if (terrain == Tile.Terrain.FOREST) {
+            resources += Tile.ResourcePresence(Tile.Resource.TIMBER, random.nextFloat())
+        }
+        if (elevation == Tile.Elevation.HILLS || elevation == Tile.Elevation.MOUNTAINS) {
+            if (random.nextBoolean()) {
+                resources += Tile.ResourcePresence(Tile.Resource.STONE, random.nextFloat())
+            }
+            if (random.nextBoolean()) {
+                resources += Tile.ResourcePresence(Tile.Resource.METAL, random.nextFloat())
+            }
+        }
+
+        return resources
     }
 
     private fun buildTilePositionsWithChunks(mapRadius: Int, chunkRadius: Int): List<Pair<HexPosition, HexPosition>> {

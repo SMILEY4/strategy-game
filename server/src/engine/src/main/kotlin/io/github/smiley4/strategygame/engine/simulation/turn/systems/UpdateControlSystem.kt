@@ -29,10 +29,10 @@ internal class UpdateControlSystem : GameSystem {
                 Float.POSITIVE_INFINITY
             }
             when {
-                (to.world.biome == Tile.Biome.OCEAN) -> Float.POSITIVE_INFINITY
+                (to.world.terrain == Tile.Terrain.OCEAN) -> Float.POSITIVE_INFINITY
                 (to.world.elevation == Tile.Elevation.MOUNTAINS) -> 5f
                 (to.world.elevation == Tile.Elevation.HILLS) -> 2f
-                (to.world.feature == Tile.Feature.FOREST) -> 1.5f
+                (to.world.terrain == Tile.Terrain.FOREST) -> 1.5f
                 else -> 1.0f
             }
         }
