@@ -4,10 +4,8 @@ import com.lectra.koson.ObjectType
 import com.lectra.koson.arr
 import com.lectra.koson.obj
 import io.github.smiley4.strategygame.engine.simulation.GameSettings
-import io.github.smiley4.strategygame.engine.simulation.turn.tools.CapabilityEvaluator
 import io.github.smiley4.strategygame.engine.simulation.gamestate.domain.HexPosition
 import io.github.smiley4.strategygame.engine.simulation.gamestate.runtime.Entity
-import io.github.smiley4.strategygame.engine.simulation.gamestate.runtime.EntityComponent
 import io.github.smiley4.strategygame.engine.simulation.gamestate.runtime.GameStateContext
 import io.github.smiley4.strategygame.engine.simulation.gamestate.runtime.Realm
 import io.github.smiley4.strategygame.engine.simulation.gamestate.runtime.Route
@@ -19,7 +17,6 @@ import io.github.smiley4.strategygame.shared.values.UserId
  */
 internal class PlayerStateBuilder(
     private val settings: GameSettings,
-    private val capabilityEvaluator: CapabilityEvaluator,
 ) {
 
     fun build(game: GameStateContext, player: UserId): ObjectType {
@@ -65,6 +62,7 @@ internal class PlayerStateBuilder(
             "r" to realm.spawnLocation.r
         }
     }
+
 
     @Suppress("detekt:UnusedParameter")
     fun tile(game: GameStateContext, tile: Tile, realm: Realm.Id) = obj {
@@ -150,26 +148,26 @@ internal class PlayerStateBuilder(
             "chunkQ" to tile.meta.chunk.q
             "chunkR" to tile.meta.chunk.r
         }
-        "components" to arr[
-            entity.components.map { component ->
-                when (component) {
-                    is EntityComponent.Control -> Unit
-                    is EntityComponent.ConstructionProject -> obj {
-                        "type" to "construction-project"
-                        "result" to component.result.value
-                        "workRemaining" to component.workRemaining
-                    }
-                }
-            }
-        ]
-        "capabilities" to arr[
-            capabilityEvaluator.evaluate(game, entity).map { (key, tier) ->
-                obj {
-                    "key" to key.value
-                    "tier" to tier
-                }
-            }
-        ]
+//        "components" to arr[
+//            entity.components.map { component ->
+//                when (component) {
+//                    is EntityComponent.Control -> Unit
+//                    is EntityComponent.ConstructionProject -> obj {
+//                        "type" to "construction-project"
+//                        "result" to component.result.value
+//                        "workRemaining" to component.workRemaining
+//                    }
+//                }
+//            }
+//        ]
+//        "capabilities" to arr[
+//            capabilityEvaluator.evaluate(game, entity).map { (key, tier) ->
+//                obj {
+//                    "key" to key.value
+//                    "tier" to tier
+//                }
+//            }
+//        ]
     }
 
     fun route(route: Route) = obj {
