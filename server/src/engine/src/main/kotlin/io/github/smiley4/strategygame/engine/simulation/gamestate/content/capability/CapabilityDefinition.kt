@@ -1,7 +1,7 @@
 package io.github.smiley4.strategygame.engine.simulation.gamestate.content.capability
 
-import io.github.smiley4.strategygame.engine.simulation.gamestate.domain.distance
 import io.github.smiley4.strategygame.engine.simulation.gamestate.content.entity.EntityDefinition
+import io.github.smiley4.strategygame.engine.simulation.gamestate.domain.distance
 import io.github.smiley4.strategygame.engine.simulation.gamestate.runtime.Entity
 import io.github.smiley4.strategygame.engine.simulation.gamestate.runtime.EntityComponent
 import io.github.smiley4.strategygame.engine.simulation.gamestate.runtime.GameStateContext
@@ -23,6 +23,10 @@ data class CapabilityDefinition(
     sealed interface Condition {
 
         fun matches(context: MatchContext): Boolean
+
+        data object True : Condition {
+            override fun matches(context: MatchContext): Boolean = true
+        }
 
         data class AllOf(val conditions: Collection<Condition>) : Condition {
             override fun matches(context: MatchContext): Boolean = conditions.all { it.matches(context) }
@@ -46,7 +50,7 @@ data class CapabilityDefinition(
         ) : LocationCondition {
             override fun matches(context: MatchContext): Boolean = context.game.tiles.any { tile ->
                 tile.position.distance(context.entity.position.position) in minDistance..maxDistance &&
-                    condition.matches(context.withTile(tile))
+                        condition.matches(context.withTile(tile))
             }
         }
 
@@ -62,7 +66,7 @@ data class CapabilityDefinition(
         ) : LocationCondition {
             override fun matches(context: MatchContext): Boolean = context.game.entities.any { entity ->
                 entity.position.position.distance(context.entity.position.position) in minDistance..maxDistance &&
-                    condition.matches(context.withEntity(entity))
+                        condition.matches(context.withEntity(entity))
             }
         }
 

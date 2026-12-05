@@ -29,6 +29,7 @@ class CapabilityDefinitionScope internal constructor() {
 class CapabilityConditionScope internal constructor(
     private val conditions: MutableList<CapabilityDefinition.Condition>? = null,
 ) {
+
     fun allOf(block: CapabilityConditionScope.() -> Unit): CapabilityDefinition.Condition = add(
         CapabilityDefinition.Condition.AllOf(
             CapabilityConditionScope(mutableListOf()).apply(block).conditions.orEmpty()

@@ -19,8 +19,24 @@ class EntityDefinitionRegistry {
             key = KEY_SETTLEMENT,
             components = listOf(
                 EntityComponentDefinition.Control(1f),
+                EntityComponentDefinition.Capabilities(
+                    setOf(
+                        CapabilityDefinitionRegistry.AGRICULTURE,
+                        CapabilityDefinitionRegistry.ANIMAL_HUSBANDRY,
+                        CapabilityDefinitionRegistry.FORESTRY,
+                        CapabilityDefinitionRegistry.FISHING,
+                        CapabilityDefinitionRegistry.MINING,
+                        CapabilityDefinitionRegistry.QUARRYING,
+                        CapabilityDefinitionRegistry.METALWORKING,
+                        CapabilityDefinitionRegistry.WOODWORKING,
+                        CapabilityDefinitionRegistry.MASONRY,
+                        CapabilityDefinitionRegistry.TEXTILE_PRODUCTION,
+                        CapabilityDefinitionRegistry.COMMERCE,
+                        CapabilityDefinitionRegistry.ADMINISTRATION,
+                        CapabilityDefinitionRegistry.MILITARY_ORGANIZATION,
+                    )
+                ),
             ),
-            capabilities = setOf(CapabilityDefinitionRegistry.AGRICULTURE),
             construction = entityConstruction(requiredTurns = 3) {
                 allOf {
                     thisTile { terrain(Tile.Terrain.GRASSLAND) }
@@ -90,7 +106,6 @@ class EntityDefinitionRegistry {
         ),
         EntityDefinition(
             key = KEY_FARMSTEAD,
-            capabilities = setOf(CapabilityDefinitionRegistry.AGRICULTURE),
             construction = entityConstruction(requiredTurns = 2) {
                 allOf {
                     thisTile { terrain(Tile.Terrain.GRASSLAND) }
