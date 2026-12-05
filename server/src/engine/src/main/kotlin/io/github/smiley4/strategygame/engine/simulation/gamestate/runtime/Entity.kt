@@ -1,6 +1,5 @@
 package io.github.smiley4.strategygame.engine.simulation.gamestate.runtime
 
-import io.github.smiley4.strategygame.engine.simulation.gamestate.content.capability.CapabilityDefinition
 import io.github.smiley4.strategygame.engine.simulation.gamestate.content.entity.EntityDefinition
 import kotlin.random.Random
 
@@ -38,10 +37,6 @@ sealed interface EntityComponent {
     data class ConstructionProject(
         val result: EntityDefinition.Key,
         var workRemaining: Int,
-    ) : EntityComponent
-
-    data class Capabilities(
-        val capabilities: MutableMap<CapabilityDefinition.Key, Int>
     ) : EntityComponent
 
 }

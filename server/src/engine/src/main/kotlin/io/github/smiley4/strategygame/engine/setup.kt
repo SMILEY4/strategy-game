@@ -17,7 +17,6 @@ import io.github.smiley4.strategygame.engine.routing.routeRequestSettlementName
 import io.github.smiley4.strategygame.engine.simulation.GameSettings
 import io.github.smiley4.strategygame.engine.simulation.GameStateRepository
 import io.github.smiley4.strategygame.engine.simulation.SimulationService
-import io.github.smiley4.strategygame.engine.simulation.gamestate.content.capability.CapabilityDefinitionRegistry
 import io.github.smiley4.strategygame.engine.simulation.generation.NameGenerator
 import io.github.smiley4.strategygame.engine.simulation.generation.WorldGenerator
 import io.github.smiley4.strategygame.engine.simulation.infrastructure.InMemoryGameStateRepository
@@ -51,9 +50,8 @@ fun Module.dependenciesEngine() {
 
 
     single { EntityDefinitionRegistry() }
-    single { CapabilityDefinitionRegistry() }
     single { EntityConstructionFactory(get()) }
-    single<TurnService> { TurnService(get(), get(), get(), get()) }
+    single<TurnService> { TurnService(get(), get(), get()) }
     single<SimulationService> { SimulationService(get(), get(), get(), get()) }
     single<GameStateRepository> { InMemoryGameStateRepository() }
 

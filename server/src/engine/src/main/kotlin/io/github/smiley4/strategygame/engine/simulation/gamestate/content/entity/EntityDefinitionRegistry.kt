@@ -1,6 +1,5 @@
 package io.github.smiley4.strategygame.engine.simulation.gamestate.content.entity
 
-import io.github.smiley4.strategygame.engine.simulation.gamestate.content.capability.CapabilityDefinitionRegistry
 import io.github.smiley4.strategygame.engine.simulation.gamestate.runtime.Tile
 
 class EntityDefinitionRegistry {
@@ -19,23 +18,6 @@ class EntityDefinitionRegistry {
             key = KEY_SETTLEMENT,
             components = listOf(
                 EntityComponentDefinition.Control(1f),
-                EntityComponentDefinition.Capabilities(
-                    setOf(
-                        CapabilityDefinitionRegistry.AGRICULTURE,
-                        CapabilityDefinitionRegistry.ANIMAL_HUSBANDRY,
-                        CapabilityDefinitionRegistry.FORESTRY,
-                        CapabilityDefinitionRegistry.FISHING,
-                        CapabilityDefinitionRegistry.MINING,
-                        CapabilityDefinitionRegistry.QUARRYING,
-                        CapabilityDefinitionRegistry.METALWORKING,
-                        CapabilityDefinitionRegistry.WOODWORKING,
-                        CapabilityDefinitionRegistry.MASONRY,
-                        CapabilityDefinitionRegistry.TEXTILE_PRODUCTION,
-                        CapabilityDefinitionRegistry.COMMERCE,
-                        CapabilityDefinitionRegistry.ADMINISTRATION,
-                        CapabilityDefinitionRegistry.MILITARY_ORGANIZATION,
-                    )
-                ),
             ),
             construction = entityConstruction(requiredTurns = 3) {
                 allOf {
