@@ -1,5 +1,6 @@
 package io.github.smiley4.strategygame.engine.simulation.gamestate.content.entity
 
+import io.github.smiley4.strategygame.engine.simulation.gamestate.content.economicgoods.EconomicGoodsDefinitionRegistry
 import io.github.smiley4.strategygame.engine.simulation.gamestate.runtime.Tile
 
 class EntityDefinitionRegistry {
@@ -18,6 +19,9 @@ class EntityDefinitionRegistry {
             key = KEY_SETTLEMENT,
             components = listOf(
                 EntityComponentDefinition.Control(1f),
+                EntityComponentDefinition.EconomicGoodsProvider(
+                    good = EconomicGoodsDefinitionRegistry.KEY_SUPPLIES
+                )
             ),
             construction = entityConstruction(requiredTurns = 3) {
                 allOf {
@@ -56,6 +60,11 @@ class EntityDefinitionRegistry {
         ),
         EntityDefinition(
             key = KEY_MINE,
+            components = listOf(
+                EntityComponentDefinition.EconomicGoodsProvider(
+                    good = EconomicGoodsDefinitionRegistry.KEY_MATERIALS_HEAVY
+                ),
+            ),
             construction = entityConstruction(requiredTurns = 2) {
                 allOf {
                     thisTile { hasResource(Tile.Resource.METAL) }
@@ -72,6 +81,11 @@ class EntityDefinitionRegistry {
         ),
         EntityDefinition(
             key = KEY_QUARRY,
+            components = listOf(
+                EntityComponentDefinition.EconomicGoodsProvider(
+                    good = EconomicGoodsDefinitionRegistry.KEY_MATERIALS_HEAVY
+                ),
+            ),
             construction = entityConstruction(requiredTurns = 2) {
                 allOf {
                     thisTile { hasResource(Tile.Resource.STONE) }
@@ -88,6 +102,11 @@ class EntityDefinitionRegistry {
         ),
         EntityDefinition(
             key = KEY_FARMSTEAD,
+            components = listOf(
+                EntityComponentDefinition.EconomicGoodsProvider(
+                    good = EconomicGoodsDefinitionRegistry.KEY_SUPPLIES
+                ),
+            ),
             construction = entityConstruction(requiredTurns = 2) {
                 allOf {
                     thisTile { terrain(Tile.Terrain.GRASSLAND) }

@@ -1,9 +1,9 @@
 package io.github.smiley4.strategygame.engine.simulation.gamestate.runtime
 
+import io.github.smiley4.strategygame.engine.simulation.gamestate.content.economicgoods.EconomicGoodDefinition
 import io.github.smiley4.strategygame.engine.simulation.gamestate.content.entity.EntityDefinition
 import kotlin.random.Random
 
-/** Mutable simulation entity. Its shape is defined by [definition], its state by components. */
 class Entity(
     val id: Id,
     var definition: EntityDefinition.Key,
@@ -29,7 +29,6 @@ class Entity(
 }
 
 
-/** Runtime state shared by systems. */
 sealed interface EntityComponent {
 
     data class Control(val amount: Float) : EntityComponent
@@ -37,6 +36,10 @@ sealed interface EntityComponent {
     data class ConstructionProject(
         val result: EntityDefinition.Key,
         var workRemaining: Int,
+    ) : EntityComponent
+
+    data class EconomicGoodsProvider(
+        val goods: List<Pair<EconomicGoodDefinition.Key, Float>>
     ) : EntityComponent
 
 }
