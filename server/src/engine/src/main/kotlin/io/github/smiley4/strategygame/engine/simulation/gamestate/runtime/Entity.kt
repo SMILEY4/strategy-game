@@ -38,6 +38,8 @@ sealed interface EntityComponent {
         var workRemaining: Int,
     ) : EntityComponent
 
+    data object RouteConnectivity : EntityComponent
+
     data class EconomicGoodsProvider(
         val goods: List<Pair<EconomicGoodDefinition.Key, Float>>
     ) : EntityComponent

@@ -86,7 +86,7 @@ class RouteBuilder internal constructor() {
             from = entities[fromName]?.id ?: error("Unknown source entity '$fromName'"),
             to = entities[toName]?.id ?: error("Unknown target entity '$toName'"),
             tiles = path.map { tiles[it]?.ref() ?: error("Unknown route tile '$it'") },
-            cost = cost,
+            travelCost = cost,
         )
     }
 }

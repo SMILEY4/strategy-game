@@ -174,7 +174,7 @@ internal class PlayerStateBuilder(
         "id" to route.id.id
         "from" to route.from.id
         "to" to route.to.id
-        "cost" to route.cost
+        "cost" to route.travelCost
         "path" to arr[
             route.tiles.map { tile ->
                 obj {
