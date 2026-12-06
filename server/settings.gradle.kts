@@ -17,3 +17,5 @@ include("src:application")
 include("src:platform")
 include("src:engine")
 include("src:shared")
+
+include("src:lab")
