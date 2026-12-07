@@ -1,15 +1,15 @@
 package io.github.smiley4.strategygame.lab.scenarios
 
-import androidx.compose.foundation.layout.Column
-import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.Slider
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
 import io.github.smiley4.strategygame.lab.app.Hex
 import io.github.smiley4.strategygame.lab.app.canvas.RenderCtx
 import io.github.smiley4.strategygame.lab.app.Scenario
+import io.github.smiley4.strategygame.lab.app.ui.LabButton
+import io.github.smiley4.strategygame.lab.app.ui.LabColumn
+import io.github.smiley4.strategygame.lab.app.ui.LabSlider
+import io.github.smiley4.strategygame.lab.app.ui.LabText
 import kotlin.math.roundToInt
 
 data class ReachState(
@@ -65,11 +65,17 @@ object ReachabilityScenario : Scenario<ReachState> {
 
     @Composable
     override fun Controls(state: ReachState, update: (ReachState) -> Unit) {
-        Column {
-            Text("move range: ${state.range}")
-            Slider(state.range.toFloat(), { update(state.copy(range = it.roundToInt())) }, valueRange = 0f..10f, steps = 9)
-            OutlinedButton({ update(state.copy(walls = emptySet())) }) { Text("Clear walls") }
-            Text("left click: move origin / right click: toggle wall", fontSize = androidx.compose.ui.unit.TextUnit.Unspecified)
+        LabColumn {
+            LabSlider(
+                value = state.range.toFloat(),
+                onValueChange = { update(state.copy(range = it.roundToInt())) },
+                valueRange = 0f..10f,
+                steps = 9,
+                label = "Move range",
+                valueText = state.range.toString(),
+            )
+            LabButton("Clear walls") { update(state.copy(walls = emptySet())) }
+            LabText("left click: move origin / right click: toggle wall")
         }
     }
 

@@ -1,24 +1,16 @@
 package io.github.smiley4.strategygame.lab.scenarios
 
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.material3.Button
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.Slider
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import io.github.smiley4.strategygame.engine.simulation.GameSettings
 import io.github.smiley4.strategygame.engine.simulation.WorldGenerationSettings
 import io.github.smiley4.strategygame.engine.simulation.gamestate.runtime.GameStateContext
 import io.github.smiley4.strategygame.engine.simulation.generation.WorldGenerator
 import io.github.smiley4.strategygame.lab.app.Scenario
 import io.github.smiley4.strategygame.lab.app.canvas.RenderCtx
+import io.github.smiley4.strategygame.lab.app.ui.LabButton
+import io.github.smiley4.strategygame.lab.app.ui.LabColumn
+import io.github.smiley4.strategygame.lab.app.ui.LabSelect
+import io.github.smiley4.strategygame.lab.app.ui.LabSlider
 import io.github.smiley4.strategygame.shared.values.GameId
 import kotlin.math.roundToInt
 
@@ -65,14 +57,9 @@ object TestScenario : Scenario<TestScenarioState> {
 
     @Composable
     override fun Controls(state: TestScenarioState, update: (TestScenarioState) -> Unit) {
-        var open by remember { mutableStateOf(false) }
-        Column {
-            Button(
-                onClick = { generateNewWorld(state, update) }
-            ) {
-                Text("Generate New")
-            }
-            Slider(
+        LabColumn {
+            LabButton("Generate New", onClick = { generateNewWorld(state, update) })
+            LabSlider(
                 value = state.settings.worldGenerationSettings.worldRadius.toFloat(),
                 onValueChange = {
                     update(
@@ -86,25 +73,15 @@ object TestScenario : Scenario<TestScenarioState> {
                     )
                 },
                 valueRange = 1f..60f,
-                steps = 60 - 1
+                steps = 60 - 1,
+                label = "World radius",
+                valueText = state.settings.worldGenerationSettings.worldRadius.toString(),
             )
-            Box {
-                OutlinedButton({ open = true }) { Text(state.selectedLayer) }
-                DropdownMenu(
-                    expanded = open,
-                    onDismissRequest = { open = false }
-                ) {
-                    listOf("terrain", "elevation", "fertility", "tiles", "chunks").forEach { option ->
-                        DropdownMenuItem(
-                            text = { Text(option) },
-                            onClick = {
-                                update(state.copy(selectedLayer = option))
-                                open = false
-                            }
-                        )
-                    }
-                }
-            }
+            LabSelect(
+                value = state.selectedLayer,
+                options = listOf("terrain", "elevation", "fertility", "tiles", "chunks"),
+                onSelected = { update(state.copy(selectedLayer = it)) },
+            )
         }
     }
 
