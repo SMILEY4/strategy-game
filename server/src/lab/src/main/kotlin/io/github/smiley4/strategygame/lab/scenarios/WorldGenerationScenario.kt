@@ -22,7 +22,7 @@ data class TestScenarioState(
 
 object TestScenario : Scenario<TestScenarioState> {
 
-    override val name = "Test Scenario"
+    override val name = "World Generation"
 
     override fun initialState(): TestScenarioState {
         val settings = GameSettings(

@@ -45,6 +45,6 @@ fun LabSeparator() {
     Spacer(
         Modifier
             .fillMaxWidth()
-            .height(1.dp),
+            .height(20.dp),
     )
 }
