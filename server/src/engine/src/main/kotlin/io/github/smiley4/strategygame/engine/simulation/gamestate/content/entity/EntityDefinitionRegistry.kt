@@ -16,7 +16,18 @@ class EntityDefinitionRegistry {
 
     private val definitions = listOf(
         EntityDefinition(
+            key = KEY_CONSTRUCTION_PROJECT,
+            category = EntityDefinition.Category.ECONOMIC_PRODUCER,
+            components = listOf(),
+            construction = entityConstruction(requiredTurns = 0) {
+                allOf {
+                    // TODO
+                }
+            },
+        ),
+        EntityDefinition(
             key = KEY_SETTLEMENT,
+            category = EntityDefinition.Category.SETTLEMENT,
             components = listOf(
                 EntityComponentDefinition.Control(1f),
                 EntityComponentDefinition.EconomicGoodsProvider(
@@ -44,6 +55,7 @@ class EntityDefinitionRegistry {
         ),
         EntityDefinition(
             key = KEY_CASTLE,
+            category = EntityDefinition.Category.CASTLE,
             construction = entityConstruction(requiredTurns = 4) {
                 allOf {
                     thisTile { terrain(Tile.Terrain.GRASSLAND) }
@@ -60,6 +72,7 @@ class EntityDefinitionRegistry {
         ),
         EntityDefinition(
             key = KEY_MINE,
+            category = EntityDefinition.Category.ECONOMIC_PRODUCER,
             components = listOf(
                 EntityComponentDefinition.EconomicGoodsProvider(
                     good = EconomicGoodsDefinitionRegistry.KEY_MATERIALS_HEAVY
@@ -81,6 +94,7 @@ class EntityDefinitionRegistry {
         ),
         EntityDefinition(
             key = KEY_QUARRY,
+            category = EntityDefinition.Category.ECONOMIC_PRODUCER,
             components = listOf(
                 EntityComponentDefinition.EconomicGoodsProvider(
                     good = EconomicGoodsDefinitionRegistry.KEY_MATERIALS_HEAVY
@@ -102,6 +116,7 @@ class EntityDefinitionRegistry {
         ),
         EntityDefinition(
             key = KEY_FARMSTEAD,
+            category = EntityDefinition.Category.ECONOMIC_PRODUCER,
             components = listOf(
                 EntityComponentDefinition.EconomicGoodsProvider(
                     good = EconomicGoodsDefinitionRegistry.KEY_SUPPLIES

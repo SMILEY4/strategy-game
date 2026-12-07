@@ -88,7 +88,7 @@ object RouteGenerationScenario : Scenario<RouteGenerationState> {
             LabSeparator()
 
             LabButton("Step Turn") {
-                CreateRoutesSystem().execute(state.gameState)
+                CreateRoutesSystem(EntityDefinitionRegistry()).execute(state.gameState)
                 update(
                     state.copy(
                         gameState = state.gameState,
@@ -126,14 +126,11 @@ object RouteGenerationScenario : Scenario<RouteGenerationState> {
                     value = selected,
                     options = state.gameState.routes,
                     onSelected = { update(state.copy(selectedRoute = it.id)) },
-                    label = ::routeLabel,
+                    label = { "${it.from.id} → ${it.to.id}" },
                 )
                 LabText("from: ${selected.from.id}")
                 LabText("to: ${selected.to.id}")
-                LabText("cost: ${"%.2f".format(selected.travelCost)}")
-                LabText("value: ${"%.2f".format(selected.routeValue)}")
-                LabText("importance: ${"%.4f".format(selected.importance)}")
-                LabText("path tiles: ${selected.tiles.size}")
+                LabText("value: ${"%.2f".format(selected.value)}")
             }
 
         }
@@ -227,6 +224,4 @@ object RouteGenerationScenario : Scenario<RouteGenerationState> {
         return world
     }
 
-    private fun routeLabel(route: Route): String =
-        "${route.from.id} → ${route.to.id}  (cost ${"%.2f".format(route.travelCost)})"
 }

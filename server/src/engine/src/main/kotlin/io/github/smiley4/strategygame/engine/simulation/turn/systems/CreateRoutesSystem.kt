@@ -1,5 +1,7 @@
 package io.github.smiley4.strategygame.engine.simulation.turn.systems
 
+import io.github.smiley4.strategygame.engine.simulation.gamestate.content.entity.EntityDefinition
+import io.github.smiley4.strategygame.engine.simulation.gamestate.content.entity.EntityDefinitionRegistry
 import io.github.smiley4.strategygame.engine.simulation.gamestate.runtime.Entity
 import io.github.smiley4.strategygame.engine.simulation.gamestate.runtime.EntityComponent
 import io.github.smiley4.strategygame.engine.simulation.gamestate.runtime.GameStateContext
@@ -7,27 +9,53 @@ import io.github.smiley4.strategygame.engine.simulation.gamestate.runtime.Route
 import io.github.smiley4.strategygame.engine.simulation.gamestate.runtime.Tile
 import io.github.smiley4.strategygame.engine.simulation.turn.tools.Pathfinder
 
-class CreateRoutesSystem : GameSystem {
+class CreateRoutesSystem(
+    private val entityDefinitionRegistry: EntityDefinitionRegistry
+) : GameSystem {
 
     private val pathfinder = Pathfinder { _, target, currentCost ->
         if (currentCost > 15) {
             Float.POSITIVE_INFINITY
         }
-        var cost = 1f
-        when (target.world.elevation) {
-            Tile.Elevation.FLAT -> Unit
-            Tile.Elevation.HILLS -> cost += 0.4f
-            Tile.Elevation.MOUNTAINS -> cost += 1.5f
-        }
-        when (target.world.terrain) {
-            Tile.Terrain.OCEAN -> cost = Float.POSITIVE_INFINITY
-            Tile.Terrain.GRASSLAND -> Unit
-            Tile.Terrain.FOREST -> cost += 0.5f
-            Tile.Terrain.MARSH -> cost += 0.8f
-            Tile.Terrain.DESERT -> cost += 0.8f
-        }
-        cost
+        1f
+            .let { it + (travelCostElevation[target.world.elevation] ?: Float.POSITIVE_INFINITY) }
+            .let { it + (travelCostTerrain[target.world.terrain] ?: Float.POSITIVE_INFINITY) }
     }
+
+    private val travelCostElevation = mapOf(
+        Tile.Elevation.FLAT to 0.0f,
+        Tile.Elevation.HILLS to 1.0f,
+        Tile.Elevation.MOUNTAINS to 2.0f,
+    )
+
+    private val travelCostTerrain = mapOf(
+        Tile.Terrain.OCEAN to Float.POSITIVE_INFINITY,
+        Tile.Terrain.GRASSLAND to 0.0f,
+        Tile.Terrain.FOREST to 0.5f,
+        Tile.Terrain.MARSH to 2.0f,
+        Tile.Terrain.DESERT to 1.0f,
+    )
+
+    private val locationTypeBaseValue = mapOf(
+        EntityDefinitionRegistry.KEY_SETTLEMENT to 10.0f,
+        EntityDefinitionRegistry.KEY_CASTLE to 5.0f,
+        EntityDefinitionRegistry.KEY_MINE to 4.0f,
+        EntityDefinitionRegistry.KEY_QUARRY to 3.0f,
+        EntityDefinitionRegistry.KEY_FARMSTEAD to 2.0f,
+        EntityDefinitionRegistry.KEY_CONSTRUCTION_PROJECT to 0.1f,
+    )
+
+    private val connectionTypeMultiplier = mapOf(
+        (EntityDefinition.Category.SETTLEMENT to EntityDefinition.Category.SETTLEMENT) to 1.0f,
+        (EntityDefinition.Category.SETTLEMENT to EntityDefinition.Category.CASTLE) to 0.8f,
+        (EntityDefinition.Category.SETTLEMENT to EntityDefinition.Category.ECONOMIC_PRODUCER) to 1f,
+        (EntityDefinition.Category.CASTLE to EntityDefinition.Category.SETTLEMENT) to 0.8f,
+        (EntityDefinition.Category.CASTLE to EntityDefinition.Category.CASTLE) to 0.5f,
+        (EntityDefinition.Category.CASTLE to EntityDefinition.Category.ECONOMIC_PRODUCER) to 0.7f,
+        (EntityDefinition.Category.ECONOMIC_PRODUCER to EntityDefinition.Category.SETTLEMENT) to 1f,
+        (EntityDefinition.Category.ECONOMIC_PRODUCER to EntityDefinition.Category.CASTLE) to 0.7f,
+        (EntityDefinition.Category.ECONOMIC_PRODUCER to EntityDefinition.Category.ECONOMIC_PRODUCER) to 0.3f,
+    )
 
     override fun execute(gameState: GameStateContext) {
 
@@ -59,34 +87,48 @@ class CreateRoutesSystem : GameSystem {
             .map { it to pathfinder.find(gameState.tiles, origin.position, it.position) }
             .mapNotNull { if (it.second == null) null else (it.first to it.second!!) }
             .map { (destination, path) ->
-                val cost = path.cost
-                val value = calculateRouteValue(origin, destination)
-                val importance = calculateRouteImportance(origin, destination, path)
                 Route(
                     id = Route.Id(),
                     from = origin.id,
                     to = destination.id,
                     tiles = path.tiles.map { it.ref() },
-                    travelCost = cost,
-                    routeValue = value,
-                    importance = importance
+                    value = calculateRouteValue(origin, destination, path),
                 )
             }
             .toList()
 
-        if (routeCandidates.isEmpty()) {
-            return emptyList()
-        }
-        return listOf(routeCandidates.maxBy { it.importance })
+//        if (routeCandidates.isEmpty()) {
+//            return emptyList()
+//        }
+//        return listOf(routeCandidates.maxBy { it.value })
+        return routeCandidates
     }
 
-    private fun calculateRouteValue(a: Entity, b: Entity): Float {
-        return 1f // todo
-    }
+    private fun calculateRouteValue(a: Entity, b: Entity, path: Pathfinder.Path): Float {
 
-    private fun calculateRouteImportance(a: Entity, b: Entity, path: Pathfinder.Path): Float {
-        return 1f / path.cost
-    }
+        val definitionA = entityDefinitionRegistry.get(a.definition)
+        val definitionB = entityDefinitionRegistry.get(b.definition)
 
+        // route travel cost
+        val travelCost = path.cost
+
+        // route connection type multiplier
+        val connectionTypeMultiplier = connectionTypeMultiplier[definitionA.category to definitionB.category] ?: Float.POSITIVE_INFINITY
+
+        // location base importance
+        val baseA = locationTypeBaseValue[definitionA.key] ?: Float.POSITIVE_INFINITY
+        val baseB = locationTypeBaseValue[definitionB.key] ?: Float.POSITIVE_INFINITY
+
+        // location tier multiplier
+        val tierMultiplierA = 1f
+        val tierMultiplierB = 1f
+
+        // location importance
+        val importanceA = baseA * tierMultiplierA
+        val importanceB = baseB * tierMultiplierB
+
+        // route importance
+        return ((importanceA + importanceB) * connectionTypeMultiplier) / travelCost
+    }
 
 }

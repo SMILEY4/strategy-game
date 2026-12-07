@@ -7,9 +7,7 @@ data class Route(
     val from: Entity.Id,
     val to: Entity.Id,
     val tiles: List<Tile.Ref>,
-    val travelCost: Float,
-    val routeValue: Float,
-    val importance: Float,
+    val value: Float,
 ) {
 
     @JvmInline

@@ -57,7 +57,7 @@ internal class TurnService(
         UpdateEntityConstructionSystem(entityConstructionFactory),
         UpdateControlSystem(),
         UpdateTerritorySystem(settings),
-        CreateRoutesSystem()
+        CreateRoutesSystem(entityDefinitions)
     )
 
     fun execute(gameState: GameStateContext, commands: Collection<PlayerCommand>) {
