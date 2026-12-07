@@ -8,7 +8,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
 import io.github.smiley4.strategygame.lab.app.Hex
-import io.github.smiley4.strategygame.lab.app.RenderCtx
+import io.github.smiley4.strategygame.lab.app.canvas.RenderCtx
 import io.github.smiley4.strategygame.lab.app.Scenario
 import kotlin.math.roundToInt
 

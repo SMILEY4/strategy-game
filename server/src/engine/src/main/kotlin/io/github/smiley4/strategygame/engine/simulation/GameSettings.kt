@@ -1,7 +1,7 @@
 package io.github.smiley4.strategygame.engine.simulation
 
 
-internal data class GameSettings(
+data class GameSettings(
     val worldGenerationSettings: WorldGenerationSettings = WorldGenerationSettings(),
     val tileImprovementRequiredControl: Float = 0.000000001f,
     val settlementRequiredControl: Float = 0.000000001f,
@@ -10,7 +10,7 @@ internal data class GameSettings(
     val territoryLooseControlThreshold: Float = 1f
 )
 
-internal data class WorldGenerationSettings(
+data class WorldGenerationSettings(
     val chunkRadius: Int = 30,
     val worldRadius: Int = 50,
     val spawnRadius: Int = 3,

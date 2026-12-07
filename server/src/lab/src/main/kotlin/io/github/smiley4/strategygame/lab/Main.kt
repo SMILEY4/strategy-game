@@ -9,9 +9,11 @@ import androidx.compose.ui.unit.DpSize
 import io.github.smiley4.strategygame.lab.app.HexLabApp
 import io.github.smiley4.strategygame.lab.app.Scenario
 import io.github.smiley4.strategygame.lab.scenarios.ReachabilityScenario
+import io.github.smiley4.strategygame.lab.scenarios.TestScenario
 
 val scenarios: List<Scenario<*>> = listOf(
     ReachabilityScenario,
+    TestScenario,
 )
 
 fun main() = application {

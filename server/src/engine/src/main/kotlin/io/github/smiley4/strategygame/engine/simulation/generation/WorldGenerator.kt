@@ -8,7 +8,7 @@ import io.github.smiley4.strategygame.engine.simulation.generation.passes.terrai
 import io.github.smiley4.strategygame.shared.values.GameId
 import io.github.smiley4.strategygame.shared.values.UserId
 
-internal class WorldGenerator(settings: GameSettings) {
+class WorldGenerator(settings: GameSettings) {
 
     private val generationPasses = listOf(
         TerrainGenerationPass(settings),
