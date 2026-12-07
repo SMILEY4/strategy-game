@@ -2,6 +2,7 @@ package io.github.smiley4.strategygame.lab.app
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
@@ -22,6 +23,7 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.smiley4.strategygame.lab.app.canvas.Canvas
+import io.github.smiley4.strategygame.lab.app.ui.LabTheme
 
 
 @Composable
@@ -31,7 +33,8 @@ fun <S> ScenarioView(scenario: Scenario<S>) {
 
     Row(Modifier.fillMaxSize()) {
         Column(
-            Modifier.width(320.dp).fillMaxHeight().padding(12.dp).verticalScroll(rememberScrollState()),
+            Modifier.width(320.dp).fillMaxHeight().background(LabTheme.palette.surface).padding(12.dp)
+                .verticalScroll(rememberScrollState()),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             scenario.Controls(state) { state = it }
@@ -50,5 +53,4 @@ fun <S> ScenarioView(scenario: Scenario<S>) {
         }
     }
 }
-
 

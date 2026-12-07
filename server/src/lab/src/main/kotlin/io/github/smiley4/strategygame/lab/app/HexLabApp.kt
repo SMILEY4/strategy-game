@@ -1,6 +1,7 @@
 package io.github.smiley4.strategygame.lab.app
 
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
@@ -16,13 +17,14 @@ import io.github.smiley4.strategygame.lab.app.ui.LabRow
 import io.github.smiley4.strategygame.lab.app.ui.LabSelect
 import io.github.smiley4.strategygame.lab.app.ui.LabSeparator
 import io.github.smiley4.strategygame.lab.app.ui.LabText
+import io.github.smiley4.strategygame.lab.app.ui.LabTheme
 
 
 @Composable
 @Suppress("FunctionNaming")
 fun HexLabApp(scenarios: List<Scenario<*>>) {
     var selected by remember { mutableStateOf(scenarios.first()) }
-    Column(Modifier.fillMaxSize()) {
+    Column(Modifier.fillMaxSize().background(LabTheme.palette.background)) {
         LabRow(Modifier.padding(8.dp)) {
             LabText("Scenario:")
             LabSelect(selected, scenarios, { selected = it }, modifier = Modifier.width(220.dp)) { it.name }
