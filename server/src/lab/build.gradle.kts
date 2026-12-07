@@ -2,8 +2,8 @@ import org.gradle.kotlin.dsl.kotlin
 
 plugins {
     kotlin("jvm")
-    kotlin("plugin.compose") version "2.1.0"
-    id("org.jetbrains.compose") version "1.7.3"   // bump to latest if you like
+    kotlin("plugin.compose") version "2.2.21"
+    id("org.jetbrains.compose") version "1.8.2"
 }
 
 repositories {
@@ -13,7 +13,7 @@ repositories {
 
 dependencies {
     implementation(compose.desktop.currentOs)
-    implementation(compose.material3)
+    implementation("io.github.compose-fluent:fluent:v0.1.0")
     implementation(project(":src:engine"))
     implementation(project(":src:shared"))
 }
