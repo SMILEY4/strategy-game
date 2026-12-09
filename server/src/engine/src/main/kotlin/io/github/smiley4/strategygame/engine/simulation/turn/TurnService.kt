@@ -6,7 +6,7 @@ import io.github.smiley4.strategygame.engine.simulation.gamestate.runtime.GameSt
 import io.github.smiley4.strategygame.engine.simulation.gamestate.runtime.PlayerCommand
 import io.github.smiley4.strategygame.engine.simulation.turn.commands.CommandHandler
 import io.github.smiley4.strategygame.engine.simulation.turn.commands.StartMapProjectCommandHandler
-import io.github.smiley4.strategygame.engine.simulation.turn.systems.CreateRoutesSystem
+import io.github.smiley4.strategygame.engine.simulation.turn.systems.CreateRoutesSystemV1
 import io.github.smiley4.strategygame.engine.simulation.turn.systems.GameSystem
 import io.github.smiley4.strategygame.engine.simulation.turn.systems.UpdateControlSystem
 import io.github.smiley4.strategygame.engine.simulation.turn.systems.UpdateEntityConstructionSystem
@@ -57,7 +57,7 @@ internal class TurnService(
         UpdateEntityConstructionSystem(entityConstructionFactory),
         UpdateControlSystem(),
         UpdateTerritorySystem(settings),
-        CreateRoutesSystem(entityDefinitions)
+        CreateRoutesSystemV1(entityDefinitions)
     )
 
     fun execute(gameState: GameStateContext, commands: Collection<PlayerCommand>) {

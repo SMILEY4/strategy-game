@@ -13,7 +13,7 @@ import io.github.smiley4.strategygame.engine.simulation.gamestate.runtime.Realm
 import io.github.smiley4.strategygame.engine.simulation.gamestate.runtime.Route
 import io.github.smiley4.strategygame.engine.simulation.gamestate.runtime.Tile
 import io.github.smiley4.strategygame.engine.simulation.generation.WorldGenerator
-import io.github.smiley4.strategygame.engine.simulation.turn.systems.CreateRoutesSystem
+import io.github.smiley4.strategygame.engine.simulation.turn.systems.CreateRoutesSystemV1
 import io.github.smiley4.strategygame.lab.app.Hex
 import io.github.smiley4.strategygame.lab.app.Scenario
 import io.github.smiley4.strategygame.lab.app.canvas.RenderCtx
@@ -174,7 +174,7 @@ object RouteGenerationScenario : Scenario<RouteGenerationState> {
             LabSeparator()
 
             LabButton("Step Turn") {
-                CreateRoutesSystem(EntityDefinitionRegistry()).execute(state.gameState)
+                CreateRoutesSystemV1(EntityDefinitionRegistry()).execute(state.gameState)
                 update(
                     state.copy(
                         gameState = state.gameState,

@@ -9,7 +9,7 @@ import io.github.smiley4.strategygame.engine.simulation.gamestate.runtime.Route
 import io.github.smiley4.strategygame.engine.simulation.gamestate.runtime.Tile
 import io.github.smiley4.strategygame.engine.simulation.turn.tools.Pathfinder
 
-class CreateRoutesSystem(
+class CreateRoutesSystemV1(
     private val entityDefinitionRegistry: EntityDefinitionRegistry
 ) : GameSystem {
 
