@@ -150,10 +150,15 @@ object RouteGenerationScenario : Scenario<RouteGenerationState> {
 
             if (state.showRoutes) {
                 layerDirect {
+                    val maximumImportance = state.gameState.routes
+                        .maxOfOrNull { it.value }
+                        ?.coerceAtLeast(0.0001f)
+                        ?: 1f
                     state.gameState.routes.forEachIndexed { index, route ->
                         val selected = route.id == state.selectedRoute
                         val color = if (selected) Color(0xFFFFC107) else routeColors[index % routeColors.size]
-                        val width = if (selected) 9f else 5f
+                        val importanceWidth = 2f + 15f * (route.value / maximumImportance).coerceIn(0f, 1f)
+                        val width = importanceWidth + if (selected) 2f else 0f
                         route.tiles
                             .map { Hex(it.position.q, it.position.r) }
                             .zipWithNext()

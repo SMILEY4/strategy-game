@@ -13,15 +13,6 @@ class CreateRoutesSystem(
     private val entityDefinitionRegistry: EntityDefinitionRegistry
 ) : GameSystem {
 
-    private val pathfinder = Pathfinder { _, target, currentCost ->
-        if (currentCost > 15) {
-            Float.POSITIVE_INFINITY
-        }
-        1f
-            .let { it + (travelCostElevation[target.world.elevation] ?: Float.POSITIVE_INFINITY) }
-            .let { it + (travelCostTerrain[target.world.terrain] ?: Float.POSITIVE_INFINITY) }
-    }
-
     private val travelCostElevation = mapOf(
         Tile.Elevation.FLAT to 0.0f,
         Tile.Elevation.HILLS to 1.0f,
@@ -57,6 +48,14 @@ class CreateRoutesSystem(
         (EntityDefinition.Category.ECONOMIC_PRODUCER to EntityDefinition.Category.ECONOMIC_PRODUCER) to 0.3f,
     )
 
+    private fun routeTravelCostModifier(tile: Tile, routes: List<Route>): Float {
+        val hasPath = routes.any { route ->
+            route.tiles.any { it.id == tile.id }
+        }
+        return if (hasPath) 0.6f else 1.0f
+    }
+
+
     override fun execute(gameState: GameStateContext) {
 
         gameState.entities
@@ -73,6 +72,16 @@ class CreateRoutesSystem(
 
     private fun calculateRoutes(gameState: GameStateContext, origin: Entity): List<Route> {
 
+        val pathfinder = Pathfinder { _, target, currentCost ->
+            if (currentCost > 15) {
+                Float.POSITIVE_INFINITY
+            }
+            1f
+                .let { it + (travelCostElevation[target.world.elevation] ?: Float.POSITIVE_INFINITY) }
+                .let { it + (travelCostTerrain[target.world.terrain] ?: Float.POSITIVE_INFINITY) }
+                .let { it * routeTravelCostModifier(target, gameState.routes) }
+        }
+
         val alreadyConnectedEntityIds = gameState.routes
             .filter { route -> route.from == origin.id || route.to == origin.id }
             .map { if (it.from == origin.id) it.to else it.from }
@@ -86,6 +95,7 @@ class CreateRoutesSystem(
             .filter { !alreadyConnectedEntityIds.contains(it.id) }
             .map { it to pathfinder.find(gameState.tiles, origin.position, it.position) }
             .mapNotNull { if (it.second == null) null else (it.first to it.second!!) }
+            // todo: discard routes that follow existing routes 100%, i.e. all tiles already have a route
             .map { (destination, path) ->
                 Route(
                     id = Route.Id(),
@@ -97,11 +107,11 @@ class CreateRoutesSystem(
             }
             .toList()
 
-//        if (routeCandidates.isEmpty()) {
-//            return emptyList()
-//        }
-//        return listOf(routeCandidates.maxBy { it.value })
-        return routeCandidates
+        if (routeCandidates.isEmpty()) {
+            return emptyList()
+        }
+        return listOf(routeCandidates.maxBy { it.value })
+//        return routeCandidates
     }
 
     private fun calculateRouteValue(a: Entity, b: Entity, path: Pathfinder.Path): Float {
