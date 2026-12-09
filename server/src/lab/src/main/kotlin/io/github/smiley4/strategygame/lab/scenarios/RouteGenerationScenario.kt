@@ -11,6 +11,7 @@ import io.github.smiley4.strategygame.engine.simulation.gamestate.runtime.Entity
 import io.github.smiley4.strategygame.engine.simulation.gamestate.runtime.GameStateContext
 import io.github.smiley4.strategygame.engine.simulation.gamestate.runtime.Realm
 import io.github.smiley4.strategygame.engine.simulation.gamestate.runtime.Route
+import io.github.smiley4.strategygame.engine.simulation.gamestate.runtime.Tile
 import io.github.smiley4.strategygame.engine.simulation.generation.WorldGenerator
 import io.github.smiley4.strategygame.engine.simulation.turn.systems.CreateRoutesSystem
 import io.github.smiley4.strategygame.lab.app.Hex
@@ -25,9 +26,15 @@ import io.github.smiley4.strategygame.lab.app.ui.LabText
 import io.github.smiley4.strategygame.shared.values.GameId
 import io.github.smiley4.strategygame.shared.values.UserId
 import io.github.smiley4.strategygame.engine.simulation.gamestate.domain.Color as DomainColor
+import kotlin.math.abs
+import kotlin.random.Random
+import java.awt.Toolkit
+import java.awt.datatransfer.StringSelection
 
 data class RouteGenerationState(
     val gameState: GameStateContext,
+    val selectedSetup: RouteScenarioSetup,
+    val worldSeed: Int,
     val selectedDefinition: EntityDefinition.Key,
     val showTerrain: Boolean,
     val showRoutes: Boolean,
@@ -35,7 +42,66 @@ data class RouteGenerationState(
     val revision: Int = 0,
 )
 
+data class RouteEntityPlacement(
+    val definition: EntityDefinition.Key,
+    val q: Int,
+    val r: Int,
+)
+
+data class RouteScenarioSetup(
+    val name: String,
+    val seed: Int?,
+    val placements: List<RouteEntityPlacement>,
+)
+
 object RouteGenerationScenario : Scenario<RouteGenerationState> {
+
+
+
+    private val setups = listOf(
+        RouteScenarioSetup(
+            name = "Setup 1",
+            seed = 1434737403,
+            placements = listOf(
+                RouteEntityPlacement(EntityDefinitionRegistry.KEY_SETTLEMENT, -5, 11),
+                RouteEntityPlacement(EntityDefinitionRegistry.KEY_SETTLEMENT, -14, 12),
+                RouteEntityPlacement(EntityDefinitionRegistry.KEY_SETTLEMENT, -4, 1),
+                RouteEntityPlacement(EntityDefinitionRegistry.KEY_SETTLEMENT, 3, 12),
+                RouteEntityPlacement(EntityDefinitionRegistry.KEY_CASTLE, -4, -4),
+                RouteEntityPlacement(EntityDefinitionRegistry.KEY_MINE, -1, 18),
+                RouteEntityPlacement(EntityDefinitionRegistry.KEY_QUARRY, 1, 18),
+                RouteEntityPlacement(EntityDefinitionRegistry.KEY_QUARRY, 9, 9),
+                RouteEntityPlacement(EntityDefinitionRegistry.KEY_FARMSTEAD, -4, 3),
+                RouteEntityPlacement(EntityDefinitionRegistry.KEY_FARMSTEAD, -6, 1),
+                RouteEntityPlacement(EntityDefinitionRegistry.KEY_FARMSTEAD, 0, 12),
+                RouteEntityPlacement(EntityDefinitionRegistry.KEY_FARMSTEAD, -2, 9)
+            ),
+        ),
+        RouteScenarioSetup(
+            name = "Setup 2",
+            seed = 2007138636,
+            placements = listOf(
+                RouteEntityPlacement(EntityDefinitionRegistry.KEY_SETTLEMENT, 0, 1),
+                RouteEntityPlacement(EntityDefinitionRegistry.KEY_SETTLEMENT, 6, 2),
+                RouteEntityPlacement(EntityDefinitionRegistry.KEY_SETTLEMENT, 1, -5),
+                RouteEntityPlacement(EntityDefinitionRegistry.KEY_SETTLEMENT, -6, -9),
+                RouteEntityPlacement(EntityDefinitionRegistry.KEY_CASTLE, -12, -4),
+                RouteEntityPlacement(EntityDefinitionRegistry.KEY_MINE, -12, -6),
+                RouteEntityPlacement(EntityDefinitionRegistry.KEY_QUARRY, -9, -9),
+                RouteEntityPlacement(EntityDefinitionRegistry.KEY_QUARRY, -2, -15),
+                RouteEntityPlacement(EntityDefinitionRegistry.KEY_FARMSTEAD, -4, -9),
+                RouteEntityPlacement(EntityDefinitionRegistry.KEY_FARMSTEAD, -5, -12),
+                RouteEntityPlacement(EntityDefinitionRegistry.KEY_FARMSTEAD, -1, -4),
+                RouteEntityPlacement(EntityDefinitionRegistry.KEY_FARMSTEAD, 3, -3),
+                RouteEntityPlacement(EntityDefinitionRegistry.KEY_FARMSTEAD, 6, -1)
+            ),
+        ),
+        RouteScenarioSetup(
+            name = "Random world · no entities",
+            seed = null,
+            placements = emptyList(),
+        ),
+    )
 
     private val definitions = listOf(
         EntityDefinitionRegistry.KEY_SETTLEMENT,
@@ -62,7 +128,9 @@ object RouteGenerationScenario : Scenario<RouteGenerationState> {
     override val name = "Route Generation"
 
     override fun initialState() = RouteGenerationState(
-        gameState = generateWorld(),
+        gameState = generateWorld(setups.first(), setups.first().seed!!),
+        selectedSetup = setups.first(),
+        worldSeed = setups.first().seed!!,
         selectedDefinition = definitions.first(),
         showTerrain = true,
         showRoutes = true,
@@ -76,6 +144,24 @@ object RouteGenerationScenario : Scenario<RouteGenerationState> {
             LabText("Route generation", color = Color(0xFF0078D4))
 
             LabSeparator()
+
+            LabSelect(
+                value = state.selectedSetup,
+                options = setups,
+                onSelected = { update(state.copy(selectedSetup = it)) },
+                label = { it.name },
+            )
+            LabButton("Load setup") {
+                val seed = state.selectedSetup.seed ?: Random.nextInt()
+                update(
+                    state.copy(
+                        gameState = generateWorld(state.selectedSetup, seed),
+                        worldSeed = seed,
+                        selectedRoute = null,
+                        revision = state.revision + 1,
+                    ),
+                )
+            }
 
             LabSelect(
                 value = state.selectedDefinition,
@@ -102,8 +188,20 @@ object RouteGenerationScenario : Scenario<RouteGenerationState> {
                 update(state.copy(gameState = state.gameState, selectedRoute = null, revision = state.revision + 1))
             }
             LabButton("New world") {
-                update(state.copy(gameState = generateWorld(), selectedRoute = null, revision = state.revision + 1))
+                val seed = state.selectedSetup.seed ?: Random.nextInt()
+                update(
+                    state.copy(
+                        gameState = generateWorld(state.selectedSetup, seed),
+                        worldSeed = seed,
+                        selectedRoute = null,
+                        revision = state.revision + 1,
+                    ),
+                )
             }
+            LabButton("Copy setup to clipboard") {
+                copySetupToClipboard(state)
+            }
+            LabText("seed: ${state.worldSeed}")
 
             LabSeparator()
 
@@ -207,7 +305,7 @@ object RouteGenerationScenario : Scenario<RouteGenerationState> {
         return "${tile.world.terrain} / ${tile.world.elevation}, entities=${entities.size}"
     }
 
-    private fun generateWorld(): GameStateContext {
+    private fun generateWorld(setup: RouteScenarioSetup, seed: Int): GameStateContext {
         val settings = GameSettings(
             worldGenerationSettings = WorldGenerationSettings(
                 chunkRadius = 10,
@@ -215,6 +313,7 @@ object RouteGenerationScenario : Scenario<RouteGenerationState> {
                 spawnRadius = 3,
                 maxAttemptsHighQualitySpawn = 5,
                 maxAttemptsLowQualitySpawn = 5,
+                seed = seed,
             ),
         )
         val world = WorldGenerator(settings).generate(GameId(), listOf(UserId()))
@@ -226,7 +325,54 @@ object RouteGenerationScenario : Scenario<RouteGenerationState> {
                 spawnLocation = world.tiles.first().position,
             )
         }
+        setup.placements.forEachIndexed { index, placement ->
+            val tile = findPlacementTile(world, placement) ?: return@forEachIndexed
+            world.entities += Entity(
+                id = Entity.Id(index + 1),
+                definition = placement.definition,
+                owner = world.realms.first().id,
+                position = tile.ref(),
+                components = listOf(EntityComponent.RouteConnectivity),
+            )
+        }
         return world
     }
+
+    private fun copySetupToClipboard(state: RouteGenerationState) {
+        val placements = state.gameState.entities.joinToString(",\n") { entity ->
+            val definition = definitionReference(entity.definition)
+            "        RouteEntityPlacement($definition, ${entity.position.position.q}, ${entity.position.position.r})"
+        }
+        val code = """
+            |RouteScenarioSetup(
+            |    name = "Copied route setup",
+            |    seed = ${state.worldSeed},
+            |    placements = listOf(
+            |$placements
+            |    ),
+            |)
+        """.trimMargin()
+        Toolkit.getDefaultToolkit().systemClipboard.setContents(StringSelection(code), null)
+    }
+
+    private fun definitionReference(key: EntityDefinition.Key): String = when (key) {
+        EntityDefinitionRegistry.KEY_SETTLEMENT -> "EntityDefinitionRegistry.KEY_SETTLEMENT"
+        EntityDefinitionRegistry.KEY_CASTLE -> "EntityDefinitionRegistry.KEY_CASTLE"
+        EntityDefinitionRegistry.KEY_MINE -> "EntityDefinitionRegistry.KEY_MINE"
+        EntityDefinitionRegistry.KEY_QUARRY -> "EntityDefinitionRegistry.KEY_QUARRY"
+        EntityDefinitionRegistry.KEY_FARMSTEAD -> "EntityDefinitionRegistry.KEY_FARMSTEAD"
+        else -> "EntityDefinition.Key(\"${key.value}\")"
+    }
+
+    private fun findPlacementTile(
+        world: GameStateContext,
+        placement: RouteEntityPlacement,
+    ): Tile? = world.tiles
+        .asSequence()
+        .filter { it.world.terrain != Tile.Terrain.OCEAN }
+        .filter { tile -> world.entities.none { it.position.id == tile.id } }
+        .minByOrNull { tile ->
+            abs(tile.position.q - placement.q) + abs(tile.position.r - placement.r)
+        }
 
 }

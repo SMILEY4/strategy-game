@@ -16,4 +16,6 @@ data class WorldGenerationSettings(
     val spawnRadius: Int = 3,
     val maxAttemptsHighQualitySpawn: Int = 5,
     val maxAttemptsLowQualitySpawn: Int = 5,
+    /** Optional seed for reproducible terrain generation. Null creates a random world. */
+    val seed: Int? = null,
 )

@@ -29,7 +29,10 @@ internal class TerrainGenerationPass(private val settings: GameSettings) : Gener
     }
 
     override fun execute(gameState: GameStateContext, generationContext: GenerationContext) {
-        val tiles = generateTiles(settings.worldGenerationSettings.worldRadius, Random.nextInt())
+        val tiles = generateTiles(
+            settings.worldGenerationSettings.worldRadius,
+            settings.worldGenerationSettings.seed ?: Random.nextInt(),
+        )
         gameState.tiles.clear()
         gameState.tiles.addAll(tiles)
     }
